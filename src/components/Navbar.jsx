@@ -1,5 +1,5 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { Shield, Menu, X, FileText, Terminal } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const navItems = [
@@ -7,11 +7,7 @@ const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'Labs', href: '#labs' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Certifications', href: '#certifications' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -29,7 +25,7 @@ export default function Navbar() {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          return rect.top <= 150 && rect.bottom >= 150;
+          return rect.top <= 200 && rect.bottom >= 200;
         }
         return false;
       });
@@ -41,119 +37,92 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#070A10]/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/40 py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand / Logo */}
+    <div className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
+      <header className="max-w-5xl mx-auto h-16 rounded-full bg-[#111113]/80 backdrop-blur-md border border-white/[0.08] px-4 sm:px-6 flex items-center justify-between shadow-lg shadow-black/40 transition-all duration-200">
+        
+        {/* Typographic Monogram Logo */}
         <a
           href="#"
-          className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-[#00F0FF] rounded-lg p-1"
+          className="flex items-center gap-2.5 group focus:outline-none"
         >
-          <div className="relative p-2 rounded-lg bg-[#0E1626] border border-[#00F0FF]/30 group-hover:border-[#00F0FF] transition-all duration-300">
-            <Shield className="w-5 h-5 text-[#00F0FF] group-hover:scale-110 transition-transform" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#10B981] animate-ping" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-          </div>
-          <div className="flex flex-col text-left">
-            <span className="font-mono text-sm font-bold tracking-wider text-white group-hover:text-[#00F0FF] transition-colors">
-              {profile.name}
-            </span>
-            <span className="text-[10px] font-mono text-[#00F0FF]/80 tracking-widest uppercase">
-              SEC_OPS // PORTFOLIO
-            </span>
-          </div>
+          <span className="font-mono text-base font-bold tracking-tight text-white group-hover:text-[#4F7CFF] transition-colors">
+            {profile.initials || "RS"}
+          </span>
+          <span className="hidden sm:inline-block text-[11px] font-mono text-[#A1A1AA] border-l border-white/[0.1] pl-2.5">
+            SECURITY
+          </span>
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-1.5" aria-label="Main Navigation">
-          {navItems.map((item, idx) => {
+        <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
+          {navItems.map((item) => {
             const isActive = activeSection === item.href.substring(1);
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all duration-200 ${
+                className={`text-xs font-medium tracking-wide transition-colors ${
                   isActive
-                    ? 'text-[#00F0FF] bg-[#00F0FF]/10 border border-[#00F0FF]/30 shadow-[0_0_10px_rgba(0,240,255,0.15)]'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                    ? 'text-white'
+                    : 'text-[#A1A1AA] hover:text-white'
                 }`}
               >
-                <span className="text-slate-500 mr-1">{String(idx + 1).padStart(2, '0')}</span>
                 {item.label}
               </a>
             );
           })}
         </nav>
 
-        {/* Right CTA Button (Desktop) */}
+        {/* Right CTA Button */}
         <div className="hidden sm:flex items-center gap-3">
           <a
             href="/resume.pdf"
             download="resume.pdf"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-medium rounded-lg bg-[#0E1626] border border-[#00F0FF]/40 text-[#00F0FF] hover:bg-[#00F0FF] hover:text-[#070A10] hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00F0FF]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] transition-all"
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>RESUME</span>
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-medium rounded-lg bg-gradient-to-r from-[#0A84FF] to-[#00F0FF] text-[#070A10] font-semibold hover:opacity-90 transition-all duration-200 shadow-md shadow-[#00F0FF]/20"
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>CONTACT</span>
+            <span>Resume</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A1AA]" />
           </a>
         </div>
 
         {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="xl:hidden p-2 rounded-lg bg-[#0E1626] border border-slate-700 text-slate-300 hover:text-white hover:border-[#00F0FF] transition-all focus:outline-none focus:ring-2 focus:ring-[#00F0FF]"
+          className="md:hidden p-2 rounded-full text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition focus:outline-none"
           aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
         >
-          {mobileMenuOpen ? <X className="w-5 h-5 text-[#00F0FF]" /> : <Menu className="w-5 h-5" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
-      </div>
+      </header>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#070A10]/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 shadow-2xl">
-          <div className="grid grid-cols-2 gap-2 mb-4">
-            {navItems.map((item, idx) => (
+        <div className="md:hidden mt-2 max-w-5xl mx-auto rounded-2xl bg-[#111113]/95 backdrop-blur-xl border border-white/[0.08] p-4 shadow-2xl animate-fadeIn">
+          <div className="flex flex-col space-y-2">
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 rounded-lg bg-[#0D1424] border border-slate-800 text-xs font-mono text-slate-200 hover:text-[#00F0FF] hover:border-[#00F0FF]/40 transition-colors"
+                className="px-3 py-2 rounded-lg text-sm text-[#A1A1AA] hover:text-white hover:bg-white/[0.04] transition"
               >
-                <span className="text-[#00F0FF] font-semibold">{String(idx + 1).padStart(2, '0')}</span>
-                <span>{item.label}</span>
+                {item.label}
               </a>
             ))}
-          </div>
-          <div className="flex flex-col sm:hidden gap-2 pt-2 border-t border-slate-800">
-            <a
-              href="/resume.pdf"
-              download="resume.pdf"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-mono rounded-lg bg-[#0E1626] border border-[#00F0FF]/40 text-[#00F0FF]"
-            >
-              <FileText className="w-4 h-4" /> Download Resume
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-mono rounded-lg bg-gradient-to-r from-[#0A84FF] to-[#00F0FF] text-[#070A10] font-bold"
-            >
-              <Terminal className="w-4 h-4" /> Contact Me
-            </a>
+            <div className="pt-2 border-t border-white/[0.08]">
+              <a
+                href="/resume.pdf"
+                download="resume.pdf"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-mono text-white bg-white/[0.06]"
+              >
+                <span>Download Resume</span>
+                <ArrowUpRight className="w-4 h-4 text-[#4F7CFF]" />
+              </a>
+            </div>
           </div>
         </div>
       )}
-    </header>
+    </div>
   );
 }

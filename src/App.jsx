@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -16,53 +16,52 @@ import ScrollProgress from './components/ScrollProgress';
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#070A10] text-[#F1F5F9] relative selection:bg-[#00F0FF]/20 selection:text-[#00F0FF]">
-      {/* Dynamic Telemetry Scroll Progress & Back to Top */}
+    <div className="min-h-screen bg-[#0A0A0B] text-[#F5F5F5] relative selection:bg-[#4F7CFF]/20 selection:text-[#4F7CFF]">
+      {/* Subtle Top Scroll Progress & Back to Top */}
       <ScrollProgress />
 
-      {/* Sticky Cybersecurity HUD Navbar */}
+      {/* Floating Pill Navbar */}
       <Navbar />
 
       <main>
-        {/* Hero / Landing Section */}
+        {/* Hero Section with Information Strip */}
         <Hero />
 
         {/* 01 — About Me */}
         <About />
 
-        {/* 02 — Real-Time Projects */}
+        {/* 02 — Selected Projects (Featured + Secondary) */}
         <Projects />
 
-        {/* 03 — Cybersecurity Labs */}
+        {/* 03 — Security Labs (Hybrid Table/Grid) */}
         <Labs />
 
-        {/* 04 — Skills */}
+        {/* 04 — Skills & Proficiencies */}
         <Skills />
 
-        {/* 05 — Certifications */}
+        {/* 05 — Certifications & Accreditations */}
         <Certifications />
 
-        {/* 06 — Experience */}
+        {/* 06 — Professional Experience */}
         <Experience />
 
         {/* 07 — Education */}
         <Education />
 
-        {/* 08 — Achievements */}
+        {/* 08 — Achievements & Honors */}
         <Achievements />
 
-        {/* 09 — Resume */}
+        {/* 09 — Official Resume Block */}
         <Resume />
 
-        {/* 10 — Contact */}
+        {/* 10 — Contact Block */}
         <Contact />
       </main>
 
-      {/* Professional Footer */}
+      {/* Minimal Footer */}
       <Footer />
     </div>
   );
 }
 
 export default App;
-

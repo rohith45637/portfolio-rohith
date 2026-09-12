@@ -1,5 +1,5 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { ChevronUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export default function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -13,7 +13,7 @@ export default function ScrollProgress() {
         const scrollPercent = (totalScroll / windowHeight) * 100;
         setScrollProgress(scrollPercent);
       }
-      setShowBackToTop(totalScroll > 400);
+      setShowBackToTop(totalScroll > 500);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -26,10 +26,10 @@ export default function ScrollProgress() {
 
   return (
     <>
-      {/* Top Cyber Telemetry Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 w-full h-[2.5px] z-50 bg-transparent">
+      {/* Top Subtle Scroll Progress Bar */}
+      <div className="fixed top-0 left-0 w-full h-[2px] z-50 bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-[#00F0FF] via-[#0A84FF] to-[#8B5CF6] transition-all duration-75 ease-out shadow-[0_0_8px_#00F0FF]"
+          className="h-full bg-gradient-to-r from-[#4F7CFF] to-[#7C5CFF] transition-all duration-75 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -38,10 +38,10 @@ export default function ScrollProgress() {
       {showBackToTop && (
         <button
           onClick={scrollToTop}
-          aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#0D1424]/90 border border-[#00F0FF]/40 text-[#00F0FF] hover:bg-[#00F0FF] hover:text-[#070A10] shadow-[0_4px_20px_rgba(0,240,255,0.3)] transition-all duration-200 transform hover:scale-110 active:scale-95"
+          aria-label="Scroll to top"
+          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#111113]/90 border border-white/[0.1] text-[#A1A1AA] hover:text-white hover:border-white/[0.25] shadow-xl backdrop-blur-md transition-all"
         >
-          <ChevronUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4" />
         </button>
       )}
     </>

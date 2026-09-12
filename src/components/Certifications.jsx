@@ -1,13 +1,5 @@
 ﻿import React, { useState } from 'react';
-import { 
-  Award, 
-  ExternalLink, 
-  CheckCircle2, 
-  Calendar, 
-  KeyRound, 
-  Eye, 
-  ShieldCheck 
-} from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import { certificates } from '../data/certificates';
 import Modal from './Modal';
 
@@ -15,103 +7,69 @@ export default function Certifications() {
   const [previewCert, setPreviewCert] = useState(null);
 
   return (
-    <section id="certifications" className="py-24 relative border-t border-slate-800/80 bg-[#070A10]/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="certifications" className="py-24 md:py-32 border-t border-white/[0.08] relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-left mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00F0FF]/10 border border-[#00F0FF]/20 text-[#00F0FF] text-xs font-mono font-medium mb-3">
-            <span>05</span>
-            <span>//</span>
-            <span>ACCREDITATION &amp; VALIDATION</span>
+          <div className="text-xs font-mono text-[#A1A1AA] tracking-widest uppercase mb-2">
+            05 / CERTIFICATIONS
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Certifications
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F5F5F5] tracking-tight">
+            Accreditations &amp; credentials.
           </h2>
-          <p className="mt-2 text-base text-slate-400 max-w-2xl">
-            Verified security accreditations validating baseline knowledge, defensive operations, and threat hunting principles.
+          <p className="mt-3 text-base text-[#A1A1AA] max-w-2xl">
+            Cryptographically verified industry credentials establishing foundational knowledge in defense and analytics.
           </p>
         </div>
 
-        {/* Certifications Grid */}
+        {/* Horizontal Certificate Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
           {certificates.map((cert) => (
             <div
               key={cert.id}
-              className="cyber-card flex flex-col justify-between overflow-hidden group hover:border-[#00F0FF]/50 transition-all"
+              className="surface-card flex flex-col justify-between overflow-hidden group"
             >
-              {/* Certificate Image Banner */}
-              <div 
-                className="relative h-44 bg-[#0A0F1D] border-b border-slate-800 overflow-hidden cursor-pointer group"
+              {/* Thumbnail Container */}
+              <div
+                className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0A0B] border-b border-white/[0.08] cursor-pointer"
                 onClick={() => setPreviewCert(cert)}
               >
                 <img
                   src={cert.image}
                   alt={cert.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                   onError={(e) => {
                     e.target.src = '/images/certificates/cert-placeholder.svg';
                   }}
                 />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                  <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070A10]/90 border border-[#00F0FF] text-[#00F0FF] text-xs font-mono">
-                    <Eye className="w-3.5 h-3.5" /> Preview Certificate
-                  </span>
-                </div>
-                <div className="absolute top-2.5 right-2.5">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 backdrop-blur-md flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> VERIFIED
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111113]/90 text-xs font-mono text-white border border-white/[0.2]">
+                    <Eye className="w-3.5 h-3.5" /> Preview
                   </span>
                 </div>
               </div>
 
-              {/* Certificate Body */}
+              {/* Body */}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-[#00F0FF] transition-colors leading-snug">
+                  <div className="text-xs font-mono text-[#71717A]">
+                    {cert.issuer} • {cert.date}
+                  </div>
+                  <h3 className="text-lg font-bold text-[#F5F5F5] mt-1 group-hover:text-[#4F7CFF] transition-colors leading-snug">
                     {cert.title}
                   </h3>
-                  
-                  <div className="mt-1 text-xs font-mono text-[#38BDF8] flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5" />
-                    <span>{cert.issuer}</span>
-                  </div>
-
-                  <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+                  <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed line-clamp-2">
                     {cert.description}
                   </p>
-
-                  <div className="mt-3 space-y-1 text-[11px] font-mono text-slate-400">
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3 h-3 text-slate-500" />
-                      <span>Issued: {cert.date}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <KeyRound className="w-3 h-3 text-slate-500" />
-                      <span>ID: {cert.credentialId}</span>
-                    </div>
-                  </div>
-
-                  {/* Skills Tagged */}
-                  <div className="mt-3 flex flex-wrap gap-1">
-                    {cert.skills.map((skill, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                {/* Actions Footer */}
-                <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
                   <button
                     onClick={() => setPreviewCert(cert)}
-                    className="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1"
+                    className="text-xs font-mono text-[#A1A1AA] hover:text-white"
                   >
-                    <Eye className="w-3.5 h-3.5 text-[#00F0FF]" /> Preview
+                    PREVIEW
                   </button>
 
                   {cert.verificationUrl && (
@@ -119,15 +77,13 @@ export default function Certifications() {
                       href={cert.verificationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-[#0E1626] border border-[#00F0FF]/40 text-[#00F0FF] hover:bg-[#00F0FF] hover:text-[#070A10] transition-all"
+                      className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#4F7CFF] hover:underline"
                     >
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Verify</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <span>VERIFY</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
-
               </div>
 
             </div>
@@ -136,15 +92,15 @@ export default function Certifications() {
 
       </div>
 
-      {/* Certificate Modal Preview */}
+      {/* Certificate Modal */}
       {previewCert && (
         <Modal
           isOpen={Boolean(previewCert)}
           onClose={() => setPreviewCert(null)}
-          title={`CREDENTIAL RECORD: ${previewCert.title}`}
+          title={`CREDENTIAL // ${previewCert.title}`}
         >
           <div className="space-y-4 text-left">
-            <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-950">
+            <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-[#0A0A0B]">
               <img
                 src={previewCert.image}
                 alt={previewCert.title}
@@ -152,32 +108,31 @@ export default function Certifications() {
               />
             </div>
             
-            <div className="p-3.5 rounded-lg bg-[#070A10] border border-slate-800 space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">ISSUING ENTITY:</span>
-                <span className="text-white font-bold">{previewCert.issuer}</span>
+            <div className="p-4 rounded-xl bg-[#17171A] border border-white/[0.06] space-y-2 text-xs font-mono">
+              <div className="flex justify-between">
+                <span className="text-[#71717A]">ISSUING ENTITY:</span>
+                <span className="text-white font-semibold">{previewCert.issuer}</span>
               </div>
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">ISSUE DATE:</span>
-                <span className="text-slate-200">{previewCert.date}</span>
+              <div className="flex justify-between">
+                <span className="text-[#71717A]">ISSUE DATE:</span>
+                <span className="text-white">{previewCert.date}</span>
               </div>
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">CREDENTIAL ID:</span>
-                <span className="text-[#00F0FF] font-mono">{previewCert.credentialId}</span>
+              <div className="flex justify-between">
+                <span className="text-[#71717A]">CREDENTIAL ID:</span>
+                <span className="text-[#4F7CFF]">{previewCert.credentialId}</span>
               </div>
             </div>
 
             {previewCert.verificationUrl && (
-              <div className="pt-2">
-                <a
-                  href={previewCert.verificationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-lg bg-[#00F0FF] text-[#070A10] font-bold font-mono text-xs flex items-center justify-center gap-2"
-                >
-                  <ExternalLink className="w-4 h-4" /> Open Official Verification Portal
-                </a>
-              </div>
+              <a
+                href={previewCert.verificationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#4F7CFF] text-white font-mono text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#3D68EC] transition"
+              >
+                <span>Open Verification Portal</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             )}
           </div>
         </Modal>
