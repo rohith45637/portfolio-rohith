@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Primary Theme Tokens */
+  --cyber-blue: #0A84FF;
+  --cyber-blue-glow: rgba(10, 132, 255, 0.25);
+  --cyber-cyan: #00F0FF;
+  --cyber-cyan-glow: rgba(0, 240, 255, 0.2);
+  --cyber-violet: #8B5CF6;
+  --cyber-violet-glow: rgba(139, 92, 246, 0.25);
+  --cyber-green: #10B981;
+  --cyber-green-glow: rgba(16, 185, 129, 0.25);
+  --cyber-amber: #F59E0B;
+  --cyber-red: #EF4444;
+
+  /* Dark Theme Neutral Tokens */
+  --bg-deep: #070A10;
+  --bg-surface: #0D1322;
+  --bg-card: rgba(15, 23, 42, 0.75);
+  --bg-card-hover: rgba(22, 33, 58, 0.85);
+  --border-subtle: rgba(56, 189, 248, 0.12);
+  --border-focus: rgba(0, 240, 255, 0.4);
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.12), transparent 45%),
+    radial-gradient(circle at 100% 30%, rgba(139, 92, 246, 0.08), transparent 35%),
+    radial-gradient(circle at 0% 70%, rgba(0, 240, 255, 0.06), transparent 30%);
+  background-attachment: fixed;
+}
+
+/* Custom Cyber Grid Background */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Cyber Card Glassmorphism */
+.cyber-card {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-focus);
+  box-shadow: 0 10px 30px -10px var(--cyber-cyan-glow);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070A10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0A84FF;
+}
+
+/* Terminal & Code Styling */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Pulsing Status Dot */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.92); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

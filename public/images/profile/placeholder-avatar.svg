@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="50%" stop-color="#111D35" />
+      <stop offset="100%" stop-color="#070A10" />
+    </linearGradient>
+    <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="50%" stop-color="#0A84FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <radialGradient id="cyberGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="rgba(0, 240, 255, 0.25)" />
+      <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="32" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="396" height="396" rx="30" stroke="url(#cyberBorder)" stroke-width="3" fill="none" opacity="0.8"/>
+  <circle cx="200" cy="170" r="130" fill="url(#cyberGlow)"/>
+  
+  <!-- Subtle cyber reticle -->
+  <circle cx="200" cy="170" r="110" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="170" r="85" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1"/>
+  
+  <!-- Security Silhouette -->
+  <path d="M200 100C166.863 100 140 126.863 140 160C140 193.137 166.863 220 200 220C233.137 220 260 193.137 260 160C260 126.863 233.137 100 200 100Z" fill="#1E293B" stroke="#00F0FF" stroke-width="2"/>
+  <path d="M100 330C100 270 145 250 200 250C255 250 300 270 300 330" fill="#1E293B" stroke="#0A84FF" stroke-width="2.5"/>
+  
+  <!-- Modern Security Badge Indicator -->
+  <rect x="130" y="340" width="140" height="32" rx="16" fill="#0A1628" stroke="#10B981" stroke-width="1.5"/>
+  <circle cx="150" cy="356" r="5" fill="#10B981"/>
+  <text x="165" y="361" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1">VERIFIED ID</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" fill="none">
+  <rect width="600" height="340" rx="12" fill="#0A0F1D"/>
+  <path d="M0 0h600v340H0z" fill="url(#gridPattern)" opacity="0.1"/>
+  <defs>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#38BDF8" stroke-width="0.5"/>
+    </pattern>
+    <linearGradient id="siemBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#0A84FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Window Header -->
+  <rect x="20" y="20" width="560" height="36" rx="8" fill="#111B2E" stroke="#1E293B"/>
+  <circle cx="45" cy="38" r="5" fill="#EF4444"/>
+  <circle cx="62" cy="38" r="5" fill="#F59E0B"/>
+  <circle cx="79" cy="38" r="5" fill="#10B981"/>
+  <text x="105" y="42" fill="#94A3B8" font-family="monospace" font-size="12">SIEM Log Analysis &amp; Alert Correlation Engine</text>
+  
+  <!-- Metrics Dashboard -->
+  <rect x="20" y="70" width="170" height="90" rx="8" fill="#0E172A" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="35" y="95" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="600">INGESTED EVENTS</text>
+  <text x="35" y="130" fill="#38BDF8" font-family="monospace" font-size="24" font-weight="700">1.42M/s</text>
+  <text x="35" y="148" fill="#10B981" font-family="monospace" font-size="10">? 99.98% Parsed</text>
+
+  <rect x="210" y="70" width="170" height="90" rx="8" fill="#0E172A" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="225" y="95" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="600">CORRELATED RULES</text>
+  <text x="225" y="130" fill="#A78BFA" font-family="monospace" font-size="24" font-weight="700">128</text>
+  <text x="225" y="148" fill="#38BDF8" font-family="monospace" font-size="10">Active MITRE ATT&amp;CK</text>
+
+  <rect x="400" y="70" width="180" height="90" rx="8" fill="#0E172A" stroke="#059669" stroke-width="1.5"/>
+  <text x="415" y="95" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="600">DEFENSE STATUS</text>
+  <text x="415" y="130" fill="#34D399" font-family="monospace" font-size="22" font-weight="700">GUARDED</text>
+  <text x="415" y="148" fill="#94A3B8" font-family="monospace" font-size="10">Zero Unhandled Alerts</text>
+
+  <!-- Live Threat Stream Window -->
+  <rect x="20" y="175" width="560" height="145" rx="8" fill="#060913" stroke="#1E293B"/>
+  <text x="35" y="202" fill="#00F0FF" font-family="monospace" font-size="11">[SOC_KERNEL] [INFO] Splunk Forwarder synced with Suricata EVE json stream</text>
+  <text x="35" y="225" fill="#F1F5F9" font-family="monospace" font-size="11">[DETECTION] Brute-Force SSH threshold matched: src_ip=192.168.1.104 attempts=42</text>
+  <text x="35" y="248" fill="#EF4444" font-family="monospace" font-size="11">[ALERT_CRITICAL] T1110.001 - Automated isolation triggered via IPtables webhook</text>
+  <text x="35" y="271" fill="#10B981" font-family="monospace" font-size="11">[REMEDIATION] Host containment confirmed. Analyst triage token generated.</text>
+  <rect x="35" y="292" width="200" height="6" rx="3" fill="url(#siemBar)"/>
+</svg>

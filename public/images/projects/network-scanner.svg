@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" fill="none">
+  <rect width="600" height="340" rx="12" fill="#0A0F1D"/>
+  <defs>
+    <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(0, 240, 255, 0.2)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+  </defs>
+  <!-- Radar circles -->
+  <circle cx="300" cy="170" r="140" fill="url(#radarGlow)"/>
+  <circle cx="300" cy="170" r="130" stroke="#1E293B" stroke-width="1.5"/>
+  <circle cx="300" cy="170" r="95" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="300" cy="170" r="60" stroke="#00F0FF" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="300" cy="170" r="25" stroke="#0A84FF" stroke-width="1"/>
+  <circle cx="300" cy="170" r="4" fill="#00F0FF"/>
+  <line x1="160" y1="170" x2="440" y2="170" stroke="#1E293B" stroke-width="1"/>
+  <line x1="300" y1="30" x2="300" y2="310" stroke="#1E293B" stroke-width="1"/>
+  
+  <!-- Host Blips -->
+  <circle cx="350" cy="120" r="6" fill="#10B981"/>
+  <text x="362" y="124" fill="#64748B" font-family="monospace" font-size="11">192.168.1.1 [Router: UP]</text>
+
+  <circle cx="240" cy="210" r="6" fill="#10B981"/>
+  <text x="140" y="235" fill="#64748B" font-family="monospace" font-size="11">192.168.1.25 [Linux DB]</text>
+
+  <circle cx="380" cy="220" r="7" fill="#EF4444"/>
+  <text x="395" y="225" fill="#EF4444" font-family="monospace" font-size="11">PORT 445 OPEN (SMBv1)</text>
+
+  <!-- Title Badge -->
+  <rect x="25" y="25" width="220" height="34" rx="6" fill="#0E172A" stroke="#0A84FF" stroke-width="1"/>
+  <text x="40" y="47" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">TCP/UDP SYN SCANNER</text>
+</svg>
