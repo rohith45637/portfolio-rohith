@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { profile } from '../data/profile';
 
@@ -12,15 +12,20 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 border-t border-white/[0.08] relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+    <section id="contact" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-[#07070A] overflow-hidden">
+      {/* Aurora Ambient Glow */}
+      <div className="absolute top-1/2 -left-32 w-80 h-80 bg-[#4F7CFF]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-80 h-80 bg-[#2DD4A8]/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-left relative z-10">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           
           {/* Left: Large Heading (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="text-xs font-mono text-[#A1A1AA] tracking-widest uppercase">
-              10 / CONTACT
+            <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
+              <span>10 / CONTACT</span>
             </div>
             <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F5F5F5] tracking-tight leading-[1.05]">
               Let's<br />
@@ -29,6 +34,10 @@ export default function Contact() {
             <p className="text-base text-[#A1A1AA] max-w-sm pt-2 leading-relaxed">
               Available for full-time security engineering roles, internships, and technical collaborations.
             </p>
+            <div className="pt-4 flex items-center gap-2 text-xs font-mono text-[#2DD4A8]">
+              <span className="w-2 h-2 rounded-full bg-[#2DD4A8] animate-pulse" />
+              <span>RESPONSE TIME &lt; 24H • ENCRYPTED COMMS WELCOME</span>
+            </div>
           </div>
 
           {/* Right: Large Clickable Links (7 cols) */}

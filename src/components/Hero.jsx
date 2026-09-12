@@ -1,53 +1,121 @@
-﻿import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { profile } from '../data/profile';
 
 export default function Hero() {
+  const [mousePos, setMousePos] = useState({ x: -500, y: -500 });
+  const [isLoaded, setIsLoaded] = useState(false);
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoaded(true), 20);
+
+    const handleMouseMove = (e) => {
+      if (heroRef.current) {
+        const rect = heroRef.current.getBoundingClientRect();
+        setMousePos({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+        });
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
   return (
-    <section className="relative pt-36 pb-16 md:pt-44 md:pb-24 overflow-hidden subtle-grid">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section 
+      ref={heroRef}
+      className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden subtle-grid"
+    >
+      {/* 1. Desktop Mouse-Following Ambient Radial Spotlight */}
+      <div 
+        className="hidden md:block pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full transition-transform duration-75 ease-out"
+        style={{
+          left: `${mousePos.x}px`,
+          top: `${mousePos.y}px`,
+          background: 'radial-gradient(circle, rgba(79, 124, 255, 0.08) 0%, rgba(139, 92, 246, 0.04) 45%, transparent 70%)',
+          filter: 'blur(40px)',
+        }}
+      />
+
+      {/* 2. Ambient Blurred Aurora Lights */}
+      <div className="aurora-bg -top-20 -right-20 w-[500px] h-[500px] bg-[#4F7CFF]" />
+      <div className="aurora-bg bottom-0 -left-20 w-[450px] h-[450px] bg-[#22D3EE]" />
+      <div className="aurora-bg top-1/2 left-1/3 w-[350px] h-[350px] bg-[#8B5CF6]" />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Left Column: Editorial Typography & CTAs (7 cols) */}
+          {/* Left Column: Staggered Editorial Typography & CTAs (7 cols) */}
           <div className="lg:col-span-7 text-left space-y-6">
             
-            {/* Small Technical Label */}
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#32D583]" />
-              <span className="text-xs font-mono tracking-widest text-[#A1A1AA] uppercase">
+            {/* Step 1: Small Label */}
+            <div className={`flex items-center gap-2.5 transition-all duration-700 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}>
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4A8] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2DD4A8]"></span>
+              </span>
+              <span className="text-xs font-mono tracking-widest text-[#22D3EE] uppercase font-semibold">
                 {profile.heroLabel || "CYBERSECURITY / SOFTWARE / SECURITY"}
               </span>
             </div>
 
-            {/* Very Large Heading */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F5F5F5] tracking-tight leading-[1.08]">
+            {/* Step 2: Very Large Headline */}
+            <h1 className={`text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F5F5F5] tracking-tight leading-[1.06] transition-all duration-700 delay-150 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}>
               Building<br />
               secure digital<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5F5F5] via-[#4F7CFF] to-[#7C5CFF]">
-                experiences.
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4F7CFF] via-[#22D3EE] to-[#8B5CF6]">
+                systems.
               </span>
             </h1>
 
-            {/* Short Professional Narrative */}
-            <p className="text-base sm:text-lg text-[#A1A1AA] max-w-xl leading-relaxed pt-2">
+            {/* Step 3: Subtitle / Narrative */}
+            <p className={`text-base sm:text-lg text-[#A1A1AA] max-w-xl leading-relaxed transition-all duration-700 delay-300 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}>
               {profile.heroDescription}
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
+            {/* Floating Telemetry Micro-Pills */}
+            <div className={`flex flex-wrap items-center gap-2 text-xs font-mono transition-all duration-700 delay-400 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}>
+              <span className="px-3 py-1 rounded-full bg-[#11131A] border border-white/[0.08] text-[#A1A1AA]">
+                SOC Level 1 &amp; 2
+              </span>
+              <span className="px-3 py-1 rounded-full bg-[#11131A] border border-white/[0.08] text-[#A1A1AA]">
+                SIEM Log Correlation
+              </span>
+              <span className="px-3 py-1 rounded-full bg-[#11131A] border border-white/[0.08] text-[#A1A1AA]">
+                Python &amp; Sockets
+              </span>
+            </div>
+
+            {/* Step 4: CTAs */}
+            <div className={`flex flex-wrap items-center gap-4 pt-2 transition-all duration-700 delay-500 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}>
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#4F7CFF] text-white font-medium text-sm hover:bg-[#3D68EC] hover:translate-y-[-1px] active:translate-y-[0px] transition-all shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#4F7CFF] text-white font-mono font-medium text-xs tracking-wider uppercase hover:bg-[#3D68EC] hover:translate-y-[-2px] hover:shadow-[0_8px_20px_rgba(79,124,255,0.3)] active:translate-y-[0px] transition-all"
               >
-                <span>VIEW PROJECTS</span>
+                <span>EXPLORE MY WORK</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
                 href="/resume.pdf"
                 download="resume.pdf"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent border border-white/[0.12] text-[#F5F5F5] font-medium text-sm hover:bg-white/[0.04] hover:border-white/[0.2] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#11131A] border border-white/[0.1] text-[#F5F5F5] font-mono font-medium text-xs tracking-wider uppercase hover:bg-white/[0.06] hover:border-white/[0.2] transition-all"
               >
                 <span>DOWNLOAD RESUME</span>
                 <ArrowDown className="w-4 h-4 text-[#A1A1AA]" />
@@ -56,35 +124,51 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Clean Profile Container & Minimal Technical Callouts (5 cols) */}
+          {/* Right Column: Layered Profile Frame with Floating Telemetry (5 cols) */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="relative w-full max-w-md">
+            <div className={`relative w-full max-w-md transition-all duration-1000 delay-500 ${
+              isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}>
               
               {/* Profile Card Container */}
-              <div className="relative rounded-2xl bg-[#111113] border border-white/[0.08] p-3 shadow-2xl overflow-hidden">
-                <div className="relative rounded-xl overflow-hidden bg-[#0A0A0B] aspect-[4/5]">
+              <div className="relative rounded-2xl bg-[#11131A] border border-white/[0.1] p-3.5 shadow-2xl overflow-hidden group">
+                
+                {/* Image Container with Subtle Scale Hover */}
+                <div className="relative rounded-xl overflow-hidden bg-[#07070A] aspect-[4/5]">
                   <img
                     src={profile.avatar}
                     alt={`${profile.name} - Cybersecurity Specialist`}
-                    className="w-full h-full object-cover grayscale contrast-105 hover:grayscale-0 transition-all duration-500"
+                    className="w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                     onError={(e) => {
                       e.target.src = '/images/profile/placeholder-avatar.svg';
                     }}
                   />
-                  {/* Subtle vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111113] via-transparent to-transparent opacity-60 pointer-events-none" />
+                  
+                  {/* Subtle Inner Gradient Vignette */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#11131A] via-transparent to-transparent opacity-70 pointer-events-none" />
+
+                  {/* Top Floating Status Badge */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-[#07070A]/85 text-[#2DD4A8] border border-[#2DD4A8]/30 backdrop-blur-md flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4A8] animate-pulse" />
+                      SYS_SECURE // AUTH_OK
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-[#07070A]/85 text-[#A1A1AA] border border-white/[0.1] backdrop-blur-md">
+                      2026
+                    </span>
+                  </div>
                 </div>
 
-                {/* Subtle Technical Accents */}
-                <div className="mt-3 px-2 py-1 flex items-center justify-between text-[11px] font-mono text-[#A1A1AA] border-t border-white/[0.06]">
+                {/* Bottom Technical Indicators */}
+                <div className="mt-3 px-2 py-1.5 flex items-center justify-between text-[11px] font-mono text-[#A1A1AA] border-t border-white/[0.08]">
                   <div>
-                    <span className="text-white/40">01 /</span> SECURITY
+                    <span className="text-[#4F7CFF]">01 /</span> SECURITY
                   </div>
                   <div>
-                    <span className="text-white/40">02 /</span> ENGINEERING
+                    <span className="text-[#22D3EE]">02 /</span> SOC_OPS
                   </div>
                   <div>
-                    <span className="text-white/40">03 /</span> SYSTEMS
+                    <span className="text-[#8B5CF6]">03 /</span> SYSTEMS
                   </div>
                 </div>
               </div>
@@ -98,22 +182,22 @@ export default function Hero() {
         <div className="mt-20 pt-8 border-t border-white/[0.08]">
           <div className="flex flex-wrap items-center justify-between gap-y-4 text-xs font-mono tracking-wider text-[#A1A1AA] uppercase">
             <div className="flex items-center gap-2">
-              <span className="text-white/40">●</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4F7CFF]" />
               <span>CYBERSECURITY</span>
             </div>
             <span className="hidden md:inline text-white/20">—</span>
             <div className="flex items-center gap-2">
-              <span className="text-white/40">●</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
               <span>SOFTWARE ARCHITECTURE</span>
             </div>
             <span className="hidden md:inline text-white/20">—</span>
             <div className="flex items-center gap-2">
-              <span className="text-white/40">●</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6]" />
               <span>SOC &amp; THREAT DETECTION</span>
             </div>
             <span className="hidden md:inline text-white/20">—</span>
             <div className="flex items-center gap-2">
-              <span className="text-white/40">●</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4A8]" />
               <span>PRACTICAL SECURITY LABS</span>
             </div>
           </div>

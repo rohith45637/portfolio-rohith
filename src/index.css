@@ -4,29 +4,32 @@
   --font-sans: 'Satoshi', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Premium Dark Theme Palette */
-  --bg-base: #0A0A0B;
-  --surface-primary: #111113;
-  --surface-secondary: #17171A;
+  /* Layered High-End Palette */
+  --bg-deep: #07070A;
+  --bg-base: #0B0D12;
+  --surface-primary: #11131A;
+  --surface-secondary: #181B24;
   
   --text-main: #F5F5F5;
   --text-muted: #A1A1AA;
   --text-subtle: #71717A;
 
-  /* Sophisticated Accents */
+  /* Vibrant Accents */
   --accent-blue: #4F7CFF;
-  --accent-violet: #7C5CFF;
-  --status-green: #32D583;
+  --accent-violet: #8B5CF6;
+  --accent-cyan: #22D3EE;
+  --status-green: #2DD4A8;
+  --accent-magenta: #D946EF;
 
-  /* Subtle Borders & Dividers */
+  /* Subtle Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-hover: rgba(79, 124, 255, 0.3);
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--bg-base);
+  background-color: var(--bg-deep);
   color: var(--text-main);
   color-scheme: dark;
 }
@@ -36,41 +39,81 @@ body {
   padding: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background-color: var(--bg-base);
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(79, 124, 255, 0.04), transparent 50%),
-    radial-gradient(circle at 100% 40%, rgba(124, 92, 255, 0.03), transparent 40%),
-    radial-gradient(circle at 0% 80%, rgba(79, 124, 255, 0.025), transparent 40%);
-  background-attachment: fixed;
+  background-color: var(--bg-deep);
 }
 
-/* Subtle Technical Grid (Almost Flat) */
+/* Subtle Technical Grid */
 .subtle-grid {
-  background-size: 48px 48px;
+  background-size: 54px 54px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
 
-/* Premium Surface Card */
+/* Layered Card Styling */
 .surface-card {
   background-color: var(--surface-primary);
   border: 1px solid var(--border-subtle);
-  border-radius: 0.875rem; /* 14px */
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 1rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(79, 124, 255, 0.15);
 }
 
-/* Technical Monospace Elements */
+/* 3D Perspective Container */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Monospace Utility */
 .font-mono {
   font-family: var(--font-mono);
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 40s linear infinite;
+}
+
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Ambient Aurora Glow Utility */
+.aurora-bg {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.12;
+  will-change: transform;
 }
 
 /* Custom Minimal Scrollbar */
@@ -79,7 +122,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0B;
+  background: #07070A;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -88,7 +131,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3F3F46;
+  background: #4F7CFF;
 }
 
 /* Reduced Motion Override */
@@ -101,5 +144,8 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .animate-marquee, .animate-marquee-reverse {
+    animation: none !important;
   }
 }

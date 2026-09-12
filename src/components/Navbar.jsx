@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/profile';
 
@@ -38,7 +38,9 @@ export default function Navbar() {
 
   return (
     <div className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
-      <header className="max-w-5xl mx-auto h-16 rounded-full bg-[#111113]/80 backdrop-blur-md border border-white/[0.08] px-4 sm:px-6 flex items-center justify-between shadow-lg shadow-black/40 transition-all duration-200">
+      <header className={`max-w-5xl mx-auto h-16 rounded-full ${
+        isScrolled ? 'bg-[#0E1017]/95 shadow-2xl border-white/[0.14]' : 'bg-[#0E1017]/80 border-white/[0.08]'
+      } backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between shadow-lg shadow-black/40 transition-all duration-300`}>
         
         {/* Typographic Monogram Logo */}
         <a

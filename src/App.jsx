@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,10 +13,12 @@ import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
+import Marquee from './components/Marquee';
+import Statement from './components/Statement';
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#F5F5F5] relative selection:bg-[#4F7CFF]/20 selection:text-[#4F7CFF]">
+    <div className="min-h-screen bg-[#07070A] text-[#F5F5F5] relative selection:bg-[#4F7CFF]/20 selection:text-[#4F7CFF]">
       {/* Subtle Top Scroll Progress & Back to Top */}
       <ScrollProgress />
 
@@ -27,13 +29,22 @@ function App() {
         {/* Hero Section with Information Strip */}
         <Hero />
 
-        {/* 01 — About Me */}
+        {/* Continuous Technical Ticker Marquee */}
+        <Marquee />
+
+        {/* 01 — About Me (Sticky storytelling chapter view) */}
         <About />
 
-        {/* 02 — Selected Projects (Featured + Secondary) */}
+        {/* 02 — Selected Projects (Pinned horizontal showcase) */}
         <Projects />
 
-        {/* 03 — Security Labs (Hybrid Table/Grid) */}
+        {/* High-Impact Philosophy Statement */}
+        <Statement 
+          primary="SECURITY IS NOT A FEATURE." 
+          secondary="IT IS THE FOUNDATIONAL ARCHITECTURE." 
+        />
+
+        {/* 03 — Security Labs (Interactive 3D Tilt Cards & Telemetry) */}
         <Labs />
 
         {/* 04 — Skills & Proficiencies */}
