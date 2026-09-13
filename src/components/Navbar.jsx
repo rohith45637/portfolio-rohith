@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'Labs', href: '#labs' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -47,11 +48,11 @@ export default function Navbar() {
           href="#"
           className="flex items-center gap-2.5 group focus:outline-none"
         >
-          <span className="font-mono text-base font-bold tracking-tight text-white group-hover:text-[#4F7CFF] transition-colors">
-            {profile.initials || "RS"}
+          <span className="font-mono text-sm sm:text-base font-extrabold tracking-wider text-white group-hover:text-[#4F7CFF] transition-colors">
+            {profile.initials || "ROHITH"}
           </span>
-          <span className="hidden sm:inline-block text-[11px] font-mono text-[#A1A1AA] border-l border-white/[0.1] pl-2.5">
-            SECURITY
+          <span className="hidden sm:inline-block text-[11px] font-mono text-[#22D3EE] border-l border-white/[0.12] pl-2.5 font-semibold tracking-wider">
+            CYBERSECURITY
           </span>
         </a>
 

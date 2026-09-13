@@ -56,7 +56,7 @@ export default function Hero() {
           <div className="lg:col-span-7 text-left space-y-6">
             
             {/* Step 1: Small Label with Live Pulsing Status */}
-            <div className={`flex items-center gap-2.5 transition-all duration-700 ${
+            <div className={`flex flex-wrap items-center gap-2.5 transition-all duration-700 ${
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}>
               <span className="relative flex h-2 w-2">
@@ -64,11 +64,11 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2DD4A8]"></span>
               </span>
               <span className="text-xs font-mono tracking-widest text-[#22D3EE] uppercase font-bold">
-                CYBERSECURITY ENGINEER
+                ROHITH — CYBERSECURITY ENGINEER
               </span>
               <span className="text-white/20">•</span>
               <span className="text-[11px] font-mono text-[#A1A1AA] uppercase">
-                OPERATIONAL // READINESS 99.98%
+                BE CYBER SECURITY STUDENT
               </span>
             </div>
 
@@ -78,7 +78,7 @@ export default function Hero() {
                 <span className={`block transition-transform duration-700 delay-100 ${
                   isLoaded ? 'translate-y-0' : 'translate-y-full'
                 }`}>
-                  BUILDING SECURE
+                  ENGINEERING SECURE
                 </span>
               </span>
               <span className="block overflow-hidden">
@@ -146,21 +146,21 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Layered Profile Frame with Mask Reveal & Telemetry (5 cols) */}
+          {/* Right Column: Layered Profile Frame with Natural Color Portrait & Telemetry (5 cols) */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
             <div className={`relative w-full max-w-md transition-all duration-1000 delay-500 ${
               isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
             }`}>
               
               {/* Profile Card Container */}
-              <div className="relative rounded-2xl bg-[#11131A] border border-white/[0.12] p-3.5 shadow-2xl overflow-hidden group">
+              <div className="relative rounded-2xl bg-[#11131A] border border-white/[0.14] p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] overflow-hidden group">
                 
-                {/* Image Container with Mask Reveal */}
+                {/* Image Container with Natural Color Portrait */}
                 <div className="relative rounded-xl overflow-hidden bg-[#07070A] aspect-[4/5]">
                   <img
                     src={profile.avatar}
-                    alt={`${profile.name} - Cybersecurity Specialist`}
-                    className={`w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 transition-transform duration-1000 ease-out ${
+                    alt={`${profile.name} - Cybersecurity Engineer`}
+                    className={`w-full h-full object-cover object-top transition-transform duration-1000 ease-out ${
                       isLoaded ? 'scale-100' : 'scale-105'
                     } group-hover:scale-105`}
                     onError={(e) => {
@@ -174,7 +174,7 @@ export default function Hero() {
                   }`} />
 
                   {/* Subtle Inner Gradient Vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#11131A] via-transparent to-transparent opacity-70 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#11131A] via-transparent to-transparent opacity-60 pointer-events-none" />
 
                   {/* Top Floating Status Badge */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
@@ -183,7 +183,7 @@ export default function Hero() {
                       SYS_SECURE // AUTH_OK
                     </span>
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-[#07070A]/85 text-[#A1A1AA] border border-white/[0.1] backdrop-blur-md">
-                      2026
+                      ROHITH
                     </span>
                   </div>
                 </div>
@@ -191,13 +191,13 @@ export default function Hero() {
                 {/* Bottom Technical Indicators */}
                 <div className="mt-3 px-2 py-1.5 flex items-center justify-between text-[11px] font-mono text-[#A1A1AA] border-t border-white/[0.08]">
                   <div>
-                    <span className="text-[#4F7CFF]">01 /</span> SECURITY
+                    <span className="text-[#4F7CFF]">01 /</span> CYBERSECURITY
                   </div>
                   <div>
-                    <span className="text-[#22D3EE]">02 /</span> SOC_OPS
+                    <span className="text-[#22D3EE]">02 /</span> FULL_STACK
                   </div>
                   <div>
-                    <span className="text-[#8B5CF6]">03 /</span> SYSTEMS
+                    <span className="text-[#8B5CF6]">03 /</span> DEFENSE
                   </div>
                 </div>
               </div>

@@ -2,104 +2,122 @@ import React, { useState } from 'react';
 import { Terminal, Shield, Activity, CheckCircle2, ChevronRight } from 'lucide-react';
 import { skillCategories } from '../data/skills';
 
-// Rich contextual metadata for cybersecurity tools & proficiencies
+// Rich contextual metadata for cybersecurity tools & engineering proficiencies
 const toolIntelligence = {
-  "Wireshark & TShark": {
-    role: "Packet Dissection & Protocol Inspection",
-    application: "Deep packet inspection, decoding raw PCAP captures, TLS session decryption with premaster secrets, isolating anomalous C2 beaconing frequencies.",
-    snippet: `tshark -r capture.pcap -Y "http.request or dns" -T fields -e ip.src -e dns.qry.name`,
-    status: "PRIMARY FOCUS [DAILY TOOLING]"
-  },
-  "Nmap & Zenmap": {
-    role: "Network Reconnaissance & Surface Mapping",
-    application: "Active service banner grabbing, TCP SYN stealth scans, OS fingerprinting, NSE vulnerability discovery scripts, firewall bypass validation.",
-    snippet: `nmap -sS -sV -sC -p- -T4 --open -oA recon_target 192.168.1.0/24`,
-    status: "PRIMARY FOCUS [DAILY TOOLING]"
-  },
-  "Splunk Enterprise": {
-    role: "SIEM Log Aggregation & Telemetry Queries",
-    application: "Enterprise SPL query construction, correlation rules for brute-force detections, dashboard telemetry design, data model acceleration.",
-    snippet: `index=security sourcetype=syslog (action="blocked" OR status=403) | stats count by src_ip | sort -count`,
-    status: "PROFICIENT [OPERATIONAL]"
-  },
-  "Elasticsearch & Kibana": {
-    role: "ELK Threat Hunting & Ingestion Pipeline",
-    application: "Logstash/Filebeat ingestion pipelines, indexing Suricata EVE.json feeds, building Lucene queries, real-time threat hunting dashboards.",
-    snippet: `GET /suricata-*/_search { "query": { "match": { "alert.signature": "ET SCAN" } } }`,
-    status: "PROFICIENT [OPERATIONAL]"
-  },
-  "Burp Suite Community/Pro": {
-    role: "Web Application Security & Proxy Interception",
-    application: "HTTP/S traffic manipulation, repeater request inspection, automated active scanning, auth bypass, CSRF/XSS exploitation verification.",
-    snippet: `GET /api/v2/users/me HTTP/1.1\nHost: target.internal\nAuthorization: Bearer <tampered_token>`,
-    status: "PROFICIENT [OPERATIONAL]"
-  },
-  "Kali Linux / Parrot OS": {
-    role: "Offensive & Defensive Security Workstation",
-    application: "Primary Unix-based diagnostic platform, environment hardening, terminal workflow optimization, custom bash diagnostic wrappers.",
-    snippet: `uname -a && sudo iptables -L -n -v --line-numbers`,
-    status: "PRIMARY FOCUS [DAILY OS]"
-  },
-  "Suricata / Snort IDS": {
-    role: "Network Intrusion Detection & Signatures",
-    application: "Writing custom signature heuristics, monitoring network interfaces in promisc mode, parsing EVE alerts into SIEM platforms.",
-    snippet: `alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH Brute-Force Alert"; threshold:type both, count 5, seconds 60;)`,
-    status: "PROFICIENT [OPERATIONAL]"
-  },
-  "Volatility Memory Analysis": {
-    role: "Digital Forensics & Memory Artifact Extraction",
-    application: "RAM dump analysis, DLL injection detection via malfind, process tree reconstruction, hidden kernel modules identification.",
-    snippet: `python3 vol.py -f memdump.raw windows.malfind.Malfind --dump`,
-    status: "OPERATIONAL [FORENSICS]"
-  },
-  "Python 3 (Security Scripting, Sockets)": {
-    role: "Custom Security Scripting & Automation",
-    application: "Automating API queries to threat intel feeds (MISP/AlienVault), asynchronous network scanners, custom log parsers, exploit verification scripts.",
-    snippet: `import socket, asyncio\nasync def probe(host, port):\n    conn = await asyncio.open_connection(host, port)`,
+  "Python": {
+    role: "Core Programming, Automation & Security Scripting",
+    application: "Developing automated threat detection heuristics, asynchronous network utilities, URL analysis engines, and Flask backend microservices.",
+    snippet: `import socket, urllib.parse, hashlib\ndef inspect_target(url):\n    domain = urllib.parse.urlparse(url).netloc\n    return socket.gethostbyname(domain)`,
     status: "PRIMARY FOCUS [CORE LANGUAGE]"
   },
-  "Bash & Linux Shell Scripting": {
-    role: "Systems Automation & Log Parsing",
-    application: "Sed/awk/grep pipelines for high-speed log slicing, automated backup rotations, hardened server provisioning, system audit cron jobs.",
-    snippet: `grep -E "Failed password" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr`,
-    status: "PRIMARY FOCUS [DAILY TOOLING]"
+  "Java": {
+    role: "Enterprise Application & Secure Backend Systems",
+    application: "Designing object-oriented backend architectures, secure persistence models, and robust enterprise services utilizing Spring Boot and JPA.",
+    snippet: `@RestController\n@RequestMapping("/api/v1/security")\npublic class SecurityAuditController {\n    @GetMapping("/status") public ResponseEntity<?> getStatus() { ... }\n}`,
+    status: "PROFICIENT [ENTERPRISE CORE]"
   },
-  "SOC Investigation & Triage": {
-    role: "Incident Response & Alert Verification",
-    application: "Validating true positives versus benign false positives, scoping lateral movement, containing compromised hosts, ticketing escalations.",
-    snippet: `Workflow: Ingest Alert -> Parse Telemetry -> Correlate IOCs -> Mitigate Threat -> File Root Cause`,
-    status: "PRIMARY FOCUS [BLUE TEAM]"
+  "JavaScript": {
+    role: "Dynamic Web Systems & Browser Security Extensions",
+    application: "Client-side interactivity, Chrome Extension content/background scripts, DOM manipulation, and asynchronous HTTP event handling.",
+    snippet: `chrome.webNavigation.onBeforeNavigate.addListener((details) => {\n  evaluateUrlRisk(details.url);\n});`,
+    status: "PROFICIENT [WEB & EXTENSIONS]"
   },
-  "SIEM Log Correlation": {
-    role: "Cross-Source Event Correlation",
-    application: "Correlating disparate Windows Event IDs (4624/4625), Linux auth logs, and perimeter firewall blocks to reconstruct attack kill chains.",
-    snippet: `EventCode=4625 (Failed Logon) -> Followed within 60s by EventCode=4624 (Type 10 RemoteInteractive)`,
-    status: "PRIMARY FOCUS [BLUE TEAM]"
+  "HTML": {
+    role: "Semantic Web Architecture & DOM Structure",
+    application: "Crafting structured, accessible web foundations with proper meta tags, secure iframe sandboxing, and defense against clickjacking.",
+    snippet: `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">`,
+    status: "PRIMARY FOCUS [FOUNDATION]"
   },
-  "Threat Detection & MITRE ATT&CK": {
-    role: "Tactics, Techniques & Procedures (TTPs)",
-    application: "Mapping attacker behavior across Initial Access (TA0001), Persistence (TA0003), and Exfiltration (TA0010) to validate defensive controls.",
-    snippet: `T1110 (Brute Force) -> T1059 (Command & Scripting Interpreter) -> T1071 (Application Layer Protocol)`,
-    status: "PRIMARY FOCUS [DEFENSE]"
+  "CSS": {
+    role: "Responsive Modern Layouts & Visual Systems",
+    application: "Modern responsive grid/flexbox interfaces, custom design tokens, dark-mode styling, and Tailwind CSS utility architectures.",
+    snippet: `@layer utilities {\n  .glass-hud { background: rgba(14, 16, 23, 0.85); backdrop-filter: blur(16px); }\n}`,
+    status: "PROFICIENT [STYLING & UI]"
   },
-  "Docker & Container Isolation": {
-    role: "Container Hardening & Sandbox Deployment",
-    application: "Deploying isolated malware detonation sandboxes, rootless containers, multi-stage secure builds, minimal attack-surface base images.",
-    snippet: `docker run --rm --security-opt=no-new-privileges:true --cap-drop=ALL -d sandbox-service`,
-    status: "PROFICIENT [INFRASTRUCTURE]"
+  "React.js": {
+    role: "Component-Driven SPA Architecture",
+    application: "State-driven frontend architectures, custom hooks, virtual DOM optimization, and interactive cybersecurity telemetry dashboards.",
+    snippet: `const [telemetry, setTelemetry] = useState({ status: "ACTIVE", threatScore: 0 });\nuseEffect(() => { streamLogs(); }, []);`,
+    status: "PRIMARY FOCUS [FRONTEND ARCH]"
   },
-  "Linux Administration (Debian, Ubuntu, RHEL)": {
-    role: "Hardened OS Engineering",
-    application: "UFW/iptables configuration, SSH key enforcement, disabling root logins, kernel parameter sysctl hardening, permission auditing.",
-    snippet: `sudo chmod 700 ~/.ssh && sudo chmod 600 ~/.ssh/authorized_keys && sudo sysctl -p /etc/sysctl.d/99-security.conf`,
+  "Flask": {
+    role: "Lightweight Python RESTful Microservices",
+    application: "Engineering high-speed security endpoints, processing real-time extension queries, payload inspection, and modular API design.",
+    snippet: `from flask import Flask, request, jsonify\napp = Flask(__name__)\n@app.route('/api/analyze', methods=['POST'])\ndef analyze(): return jsonify(result="SECURE")`,
+    status: "PRIMARY FOCUS [MICROSERVICES]"
+  },
+  "Spring Boot": {
+    role: "Enterprise Java Microservices & Security",
+    application: "Building robust REST APIs, implementing Role-Based Access Control (RBAC), and connecting secure data repositories with Hibernate.",
+    snippet: `@Bean\npublic SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n    return http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(...).build();\n}`,
+    status: "PROFICIENT [ENTERPRISE BACKEND]"
+  },
+  "REST API": {
+    role: "Stateless Client-Server Architecture",
+    application: "Designing standardized JSON contracts, parameterized endpoint routing, HTTP status semantics, and secure token authorization.",
+    snippet: `POST /api/v1/auth/token HTTP/1.1\nContent-Type: application/json\n{"client_id": "auditor_01", "scope": "read:telemetry"}`,
+    status: "PRIMARY FOCUS [INTEGRATION]"
+  },
+  "MySQL": {
+    role: "Relational Persistence & Query Optimization",
+    application: "Designing normalized schemas, enforcing foreign-key constraints, writing parameterized queries, and guarding against SQL injection vectors.",
+    snippet: `SELECT log_id, event_type, ip_address FROM security_logs WHERE severity >= 4 ORDER BY timestamp DESC;`,
+    status: "PRIMARY FOCUS [DATABASE ENGINE]"
+  },
+  "Cybersecurity Fundamentals": {
+    role: "Core Defense Principles & Threat Landscapes",
+    application: "Applying CIA Triad (Confidentiality, Integrity, Availability), threat vector analysis, defense in depth, and standard incident triage.",
+    snippet: `Core Model: Defense-in-Depth -> Perimeter Firewall -> Host Hardening -> Least Privilege Access`,
+    status: "PRIMARY FOCUS [SECURITY CORE]"
+  },
+  "Linux": {
+    role: "Operating System Administration & System Hardening",
+    application: "Debian/Ubuntu system administration, access control permissions, bash scripting, service hardening with systemd, and syslog analysis.",
+    snippet: `sudo chmod 700 ~/.ssh && sudo chmod 600 ~/.ssh/authorized_keys && sudo ufw default deny incoming`,
     status: "PRIMARY FOCUS [CORE OS]"
+  },
+  "Security Fundamentals": {
+    role: "Risk Evaluation & Secure Architecture",
+    application: "Principle of least privilege, cryptographic validation, access control policies, secure credential management, and vulnerability mitigation.",
+    snippet: `Verification: Cryptographic Hash Check -> SHA-256 validation for binary integrity & zero-trust auth`,
+    status: "PRIMARY FOCUS [DEFENSIVE DISCIPLINE]"
+  },
+  "Selenium": {
+    role: "Browser Automation & Dynamic Scraping",
+    application: "Automating headless browser sessions, verifying web application flows, extracting dynamic DOM contents, and regression security checks.",
+    snippet: `from selenium import webdriver\ndriver = webdriver.Chrome(options=options)\ndriver.get(target_url)`,
+    status: "PROFICIENT [AUTOMATION]"
+  },
+  "BeautifulSoup": {
+    role: "HTML Parsing & Heuristic Extraction",
+    application: "High-speed parsing of DOM trees, isolating outbound href links, identifying unencrypted assets, and harvesting threat intelligence feeds.",
+    snippet: `from bs4 import BeautifulSoup\nsoup = BeautifulSoup(html_content, 'html.parser')\nlinks = [a['href'] for a in soup.find_all('a', href=True)]`,
+    status: "PROFICIENT [DATA EXTRACTION]"
+  },
+  "XPath": {
+    role: "Precise DOM Querying & Node Navigation",
+    application: "Constructing targeted XML/HTML queries, evaluating deeply nested DOM trees, and isolating dynamic page elements across complex web apps.",
+    snippet: `//input[@type='password']/preceding-sibling::label | //form[contains(@action, 'login')]`,
+    status: "PROFICIENT [QUERY LANGUAGE]"
+  },
+  "Git": {
+    role: "Distributed Version Control & History Tracking",
+    application: "Branch isolation, atomic commits, merge conflict resolution, cryptographic commit signing, and repository version auditing.",
+    snippet: `git commit -s -m "feat(security): enforce parameterized queries and CSP headers"`,
+    status: "PRIMARY FOCUS [VERSION CONTROL]"
+  },
+  "GitHub": {
+    role: "Collaborative Code Review & CI/CD Pipelines",
+    application: "Code review workflows, vulnerability alerts (Dependabot), pull request verification, and deployment automation.",
+    snippet: `gh repo view rohith45637 --web && git push origin master`,
+    status: "PRIMARY FOCUS [COLLABORATION]"
   }
 };
 
 export default function Skills() {
-  // Default to Wireshark or primary tool
-  const [inspectedName, setInspectedName] = useState("Wireshark & TShark");
-  const [inspectedCategory, setInspectedCategory] = useState("Security Tools & Telemetry");
+  // Default to Python
+  const [inspectedName, setInspectedName] = useState("Python");
+  const [inspectedCategory, setInspectedCategory] = useState("PROGRAMMING");
   const [inspectedLevel, setInspectedLevel] = useState("Primary Focus");
 
   const currentInfo = toolIntelligence[inspectedName] || {

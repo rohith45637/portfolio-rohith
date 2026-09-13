@@ -1,78 +1,63 @@
-﻿/**
+/**
  * REAL-TIME PROJECTS DATA
  * -------------------------------------------------------------
- * To add a new project:
- * Copy and paste an existing project object below and fill in your details.
- * Set 'featured: true' for top highlight cards.
+ * Real projects engineered by Rohith.
  * Supported action links:
- * - live: Direct URL to your deployed project (e.g., on Render, Vercel)
- * - github: Direct URL to your GitHub repository
- * - documentation: Direct URL to your write-up, blog post, or docs
+ * - live: Direct URL to your deployed project
+ * - github: Direct URL to your GitHub repository (only when valid)
+ * - documentation: Direct URL to write-up or docs (only when valid)
  */
 
 export const projects = [
   {
-    id: "siem-sentinel",
-    title: "SOC SIEM Correlation & Automated Triage Engine",
-    description: "An automated threat detection pipeline integrating Suricata IDS logs into an Elasticsearch/Splunk telemetry stream to flag brute-force and port scans in real time.",
-    problemStatement: "Small SOC teams suffer from alert fatigue and slow manual triage when correlating raw network IDS alerts with host authentication logs.",
-    solution: "Developed an asynchronous Python event pipeline that parses JSON log feeds, applies MITRE ATT&CK rule heuristics, calculates risk scores, and pushes prioritized alerts to a central dashboard.",
-    cybersecurityRelevance: "Demonstrates hands-on mastery of Blue Team workflows, SIEM ingestion architectures, alert enrichment, and automated incident containment.",
-    technologies: ["Python", "Elasticsearch", "Splunk", "Suricata", "Docker", "REST API"],
+    id: "ai-interview-platform",
+    title: "AI-Powered 1-to-1 Interview Platform",
+    category: "Full Stack / AI System / Web Application",
+    description: "Real-time interactive AI interview platform featuring dynamic technical question generation, voice and text candidate interaction, and automated multi-parameter evaluation of technical proficiency.",
+    problemStatement: "Traditional technical interview processes lack scalable, objective, real-time evaluation that can simulate authentic 1-to-1 technical assessments while analyzing candidate responses on the fly.",
+    solution: "Architected a responsive full-stack platform coordinating dynamic AI prompt orchestration, real-time audio/speech processing, structured evaluation rubrics, and automated score synthesis.",
+    cybersecurityRelevance: "Implements strict client-server input sanitization, secure API credential isolation, session lifecycle management, and defensive rate-limiting against automated abuse.",
+    technologies: ["React.js", "Node.js", "Python / FastAPI", "AI / LLM APIs", "WebSockets", "Tailwind CSS"],
     image: "/images/projects/soc-siem.svg",
-    github: "https://github.com/your-username/siem-alert-triage",
-    live: "https://siem-triage-demo.onrender.com",
-    documentation: "https://github.com/your-username/siem-alert-triage#readme",
-    status: "Production Ready",
-    date: "2024",
+    github: "",
+    live: "https://ai-1-to-1-interview-1.onrender.com/",
+    documentation: "",
+    status: "LIVE",
+    date: "2025 — 2026",
     featured: true,
   },
   {
-    id: "network-recon",
-    title: "Fast Multi-Threaded TCP/UDP Network Scanner",
-    description: "High-performance network reconnaissance utility designed to detect open ports, fingerprint service banners, and isolate rogue devices with minimal network footprint.",
-    problemStatement: "Standard scanning scripts often trigger IDS rate limits or consume excessive system threads without parsing TLS certs and service metadata properly.",
-    solution: "Engineered a concurrent socket scanner utilizing non-blocking asynchronous I/O and custom banner-grabbing heuristics to map subnets 4x faster with configurable packet pacing.",
-    cybersecurityRelevance: "Essential foundation in networking, TCP/IP handshakes, raw socket programming, and passive service enumeration.",
-    technologies: ["Python", "AsyncIO", "Raw Sockets", "Nmap Engine", "Bash"],
-    image: "/images/projects/network-scanner.svg",
-    github: "https://github.com/your-username/fast-net-recon",
-    live: "",
-    documentation: "https://github.com/your-username/fast-net-recon/wiki",
-    status: "Maintained",
-    date: "2024",
-    featured: true,
-  },
-  {
-    id: "threat-intel-aggregator",
-    title: "OSINT Threat Intelligence & IOC Feed Harvester",
-    description: "Automated threat feed harvester that gathers, deduplicates, and scores malicious IPs, domains, and hashes from open-source threat intelligence (MISP, AlienVault OTX, URLhaus).",
-    problemStatement: "Security analysts waste hours manually querying multiple threat reputation portals during phishing and malware triage.",
-    solution: "Constructed an automated aggregator that queries multiple public feeds, validates cryptographic hashes, removes expired indicators, and outputs clean STIX/TAXII compatible JSON feeds.",
-    cybersecurityRelevance: "Directly relates to Threat Intelligence (CTI), Indicators of Compromise (IOC) management, and defensive firewall rule synchronization.",
-    technologies: ["Python", "AlienVault OTX API", "MISP", "Redis", "FastAPI"],
+    id: "smart-security-assistant",
+    title: "Smart Security Assistant for Web Browser Extension",
+    category: "Cybersecurity / Browser Security / Threat Detection",
+    description: "Browser security extension engineered to protect users against phishing attacks, malicious redirects, and credential harvesting in real time through intelligent URL feature analysis.",
+    problemStatement: "Web-borne phishing tactics constantly evolve using punycode, obfuscated subdomains, and zero-day URLs that bypass traditional static blocklists.",
+    solution: "Developed a lightweight browser extension backed by a Python/Flask heuristic engine that inspects URI entropy, SSL certificate integrity, domain reputation, and structural anomalies to flag malicious destinations before user engagement.",
+    cybersecurityRelevance: "Addresses endpoint defense, phishing mitigation, web traffic inspection, and real-time user protection against credential theft.",
+    technologies: ["Python", "Flask", "JavaScript (ES6+)", "HTML5 / CSS3", "Chrome Extensions API", "REST API"],
     image: "/images/projects/threat-intel.svg",
-    github: "https://github.com/your-username/ioc-intel-harvester",
-    live: "https://threat-intel-demo.onrender.com",
-    documentation: "https://github.com/your-username/ioc-intel-harvester/blob/main/DOCS.md",
-    status: "Active",
-    date: "2023",
+    github: "https://github.com/rohith45637",
+    live: "",
+    documentation: "",
+    status: "Completed",
+    date: "2025",
     featured: true,
   },
   {
-    id: "vuln-scanner",
-    title: "Automated Web Security & CVSS Vulnerability Assessor",
-    description: "Lightweight web application scanner auditing security headers (CSP, HSTS, X-Frame-Options), cookie flags, and detecting classic injection attack surfaces.",
-    problemStatement: "Modern web endpoints frequently deploy missing fundamental HTTP defense headers or expose verbose debug stack traces to unauthenticated visitors.",
-    solution: "Built a CLI and Web inspection service that crawls defined paths, simulates benign payloads, validates defense headers against OWASP Top 10 recommendations, and outputs PDF audit reports.",
-    cybersecurityRelevance: "Demonstrates practical understanding of Application Security (AppSec), OWASP Top 10 defenses, and secure HTTP transport enforcement.",
-    technologies: ["Node.js", "Express", "OWASP ZAP API", "Puppeteer", "Tailwind CSS"],
+    id: "namba-oore-fixers",
+    title: "Namba Oore Fixers — Civic Issue Reporting & Resolution System",
+    category: "Full Stack Civic Tech / Municipal Infrastructure",
+    description: "Enterprise-grade civic engagement platform enabling citizens to report local infrastructure hazards, upload geotagged images, and track municipal remediation progress in real time.",
+    problemStatement: "Public grievance reporting is often fragmented, lacking transparency, photographic verification, and real-time status tracking between citizens and municipal authorities.",
+    solution: "Constructed an end-to-end full stack architecture with React.js frontend, Spring Boot backend microservices, and MySQL relational persistence, supporting multipart image uploads and status state machines.",
+    cybersecurityRelevance: "Features role-based access control (RBAC), SQL injection prevention via Spring Data JPA parameterized queries, secure multipart upload validation, and tamper-resistant audit logs.",
+    technologies: ["React.js", "Java", "Spring Boot", "MySQL", "REST APIs", "Tailwind CSS"],
     image: "/images/projects/vulnerability-analyzer.svg",
-    github: "https://github.com/your-username/web-security-audit",
-    live: "https://web-vuln-audit.onrender.com",
-    documentation: "https://github.com/your-username/web-security-audit#readme",
+    github: "https://github.com/rohith45637",
+    live: "",
+    documentation: "",
     status: "Completed",
-    date: "2023",
-    featured: false,
+    date: "2024 — 2025",
+    featured: true,
   }
 ];

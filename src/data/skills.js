@@ -1,71 +1,69 @@
-﻿export const skillCategories = [
+export const skillCategories = [
   {
-    category: "Security Operations & Defense",
-    iconName: "Shield",
-    description: "Defensive engineering, threat analysis, and SOC monitoring workflows.",
-    skills: [
-      { name: "SOC Investigation & Triage", level: "Primary Focus" },
-      { name: "SIEM Log Correlation", level: "Primary Focus" },
-      { name: "Incident Response", level: "Proficient" },
-      { name: "Threat Detection & MITRE ATT&CK", level: "Primary Focus" },
-      { name: "Vulnerability Assessment", level: "Proficient" },
-      { name: "Network Security & Protocols", level: "Proficient" },
-      { name: "Web Application Security (OWASP)", level: "Proficient" },
-      { name: "Digital Forensics Basics", level: "Operational" },
-    ]
-  },
-  {
-    category: "Security Tools & Telemetry",
-    iconName: "Terminal",
-    description: "Industry-standard diagnostic utilities, packet analyzers, and platforms.",
-    skills: [
-      { name: "Wireshark & TShark", level: "Primary Focus" },
-      { name: "Nmap & Zenmap", level: "Primary Focus" },
-      { name: "Splunk Enterprise", level: "Proficient" },
-      { name: "Elasticsearch & Kibana", level: "Proficient" },
-      { name: "Burp Suite Community/Pro", level: "Proficient" },
-      { name: "Metasploit Framework", level: "Operational" },
-      { name: "Kali Linux / Parrot OS", level: "Primary Focus" },
-      { name: "Suricata / Snort IDS", level: "Proficient" },
-      { name: "Volatility Memory Analysis", level: "Operational" },
-    ]
-  },
-  {
-    category: "Programming & Automation",
+    category: "PROGRAMMING",
     iconName: "Code2",
-    description: "Security scripting, automation, API integration, and database querying.",
+    description: "Core programming languages for application engineering, security scripting, and automation.",
     skills: [
-      { name: "Python 3 (Security Scripting, Sockets)", level: "Primary Focus" },
-      { name: "Bash & Linux Shell Scripting", level: "Primary Focus" },
-      { name: "SQL (PostgreSQL / MySQL Queries)", level: "Proficient" },
-      { name: "JavaScript / TypeScript", level: "Proficient" },
-      { name: "PowerShell Scripting", level: "Operational" },
-      { name: "C / C++ Basics", level: "Familiar" },
+      { name: "Python", level: "Primary Focus" },
+      { name: "Java", level: "Proficient" },
+      { name: "JavaScript", level: "Proficient" },
     ]
   },
   {
-    category: "Development & Web Architecture",
+    category: "FRONTEND",
     iconName: "Layers",
-    description: "Building secure frontend interfaces, APIs, and understanding software attack vectors.",
+    description: "Modern user interface engineering, responsive systems, and interactive web architecture.",
     skills: [
-      { name: "HTML5 & CSS3 / Modern Flexbox & Grid", level: "Proficient" },
-      { name: "React & Modern SPA Development", level: "Proficient" },
-      { name: "Node.js & Express REST APIs", level: "Proficient" },
-      { name: "Git, GitHub & Version Control", level: "Primary Focus" },
-      { name: "Secure Coding Guidelines", level: "Proficient" },
+      { name: "HTML", level: "Primary Focus" },
+      { name: "CSS", level: "Proficient" },
+      { name: "React.js", level: "Primary Focus" },
     ]
   },
   {
-    category: "Infrastructure, Systems & Cloud",
+    category: "BACKEND",
     iconName: "Server",
-    description: "Operating systems, virtualization, containers, and cloud fundamentals.",
+    description: "Microservice architectures, enterprise APIs, and secure server-side logic.",
     skills: [
-      { name: "Linux Administration (Debian, Ubuntu, RHEL)", level: "Primary Focus" },
-      { name: "Docker & Container Isolation", level: "Proficient" },
-      { name: "Cloud Fundamentals (AWS / Azure)", level: "Operational" },
-      { name: "TCP/IP, DNS, DHCP, VPN Architecture", level: "Primary Focus" },
-      { name: "Firewalls (UFW, iptables, pfSense)", level: "Proficient" },
-      { name: "VirtualBox / VMware Workstation", level: "Primary Focus" },
+      { name: "Flask", level: "Primary Focus" },
+      { name: "Spring Boot", level: "Proficient" },
+      { name: "REST API", level: "Primary Focus" },
+    ]
+  },
+  {
+    category: "DATABASE",
+    iconName: "Database",
+    description: "Relational schema design, ACID transactions, and parameterized persistence.",
+    skills: [
+      { name: "MySQL", level: "Primary Focus" },
+    ]
+  },
+  {
+    category: "SECURITY",
+    iconName: "Shield",
+    description: "Defensive systems hardening, threat modeling, and foundational security engineering.",
+    skills: [
+      { name: "Cybersecurity Fundamentals", level: "Primary Focus" },
+      { name: "Linux", level: "Primary Focus" },
+      { name: "Security Fundamentals", level: "Primary Focus" },
+    ]
+  },
+  {
+    category: "AUTOMATION / WEB",
+    iconName: "Terminal",
+    description: "Automated browser interaction, DOM tree queries, and data extraction workflows.",
+    skills: [
+      { name: "Selenium", level: "Proficient" },
+      { name: "BeautifulSoup", level: "Proficient" },
+      { name: "XPath", level: "Proficient" },
+    ]
+  },
+  {
+    category: "TOOLS / VERSION CONTROL",
+    iconName: "GitBranch",
+    description: "Distributed version control, repository maintenance, and collaborative code management.",
+    skills: [
+      { name: "Git", level: "Primary Focus" },
+      { name: "GitHub", level: "Primary Focus" },
     ]
   }
 ];

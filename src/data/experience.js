@@ -1,39 +1,38 @@
-﻿export const experiences = [
+export const experiences = [
   {
     id: "exp-01",
-    role: "Cybersecurity Analyst Intern / Trainee",
-    organization: "[ENTER COMPANY / ORGANIZATION NAME]",
-    location: "Remote / On-site",
-    duration: "June 2024 — Present",
+    role: "Cyber Security Intern",
+    organization: "PHOENIX SOLUTION",
+    location: "Bangalore, India",
+    duration: "03 Jan 2026 — 03 Feb 2026",
     type: "Internship",
     responsibilities: [
-      "Monitored incoming security telemetry and alerts across SIEM dashboards, triaging potential security incidents.",
-      "Conducted weekly vulnerability scans on test web servers and identified outdated library dependencies.",
-      "Collaborated with senior analysts to draft Incident Triage Playbooks and tune false-positive alert rules.",
-      "Performed initial packet dissection and malicious email header analysis during simulated phishing drills."
+      "Gained intensive hands-on exposure to core cybersecurity principles, network vulnerability assessments, and threat mitigation practices.",
+      "Assisted in identifying system vulnerabilities, evaluating exposure risks, and recommending foundational defensive controls.",
+      "Acquired practical knowledge of enterprise security policies, defensive network architectures, and security incident management workflows."
     ],
-    technologies: ["Splunk", "Wireshark", "Nmap", "Suricata", "Linux", "MITRE ATT&CK"],
+    technologies: ["Linux", "Network Security", "Vulnerability Assessment", "Defensive Security", "Security Policies"],
     achievements: [
-      "Reduced alert triage queue time by 25% by writing automated Python enrichment scripts.",
-      "Documented 5 comprehensive incident response guides adopted by the junior analyst team."
+      "Completed rigorous enterprise security training modules and simulated penetration tests.",
+      "Conducted vulnerability assessments on simulated internal networked environments."
     ]
   },
   {
     id: "exp-02",
-    role: "Security Research & Lab Builder",
-    organization: "Independent Virtual Security Lab",
-    location: "Personal Environment",
-    duration: "2023 — 2024",
-    type: "Technical Experience",
+    role: "Linux Training in Cyber Security",
+    organization: "NUX SOFTWARE SOLUTIONS",
+    location: "Coimbatore, Tamil Nadu, India",
+    duration: "01 Feb 2025 — 24 Feb 2025",
+    type: "Professional Training",
     responsibilities: [
-      "Architected a virtual enterprise network incorporating Active Directory, Windows Domain Controllers, and Linux bastions.",
-      "Configured pfSense firewall with isolated DMZ subnets and deployed Snort IDS for continuous perimeter inspection.",
-      "Simulated red-team adversarial persistence techniques and analyzed behavioral Sysmon telemetry logs."
+      "Completed specialized practical training in Linux operating system administration, access control architectures, and security hardening.",
+      "Configured robust user permissions, file security attributes, network interface utilities, and bash diagnostic scripts.",
+      "Analyzed Linux system logs, authentication records (/var/log/auth.log), and implemented baseline CIS benchmark controls."
     ],
-    technologies: ["Active Directory", "pfSense", "Sysmon", "Elasticsearch", "VirtualBox", "PowerShell"],
+    technologies: ["Linux (Ubuntu/Debian)", "Bash Scripting", "Access Control", "System Hardening", "Log Analysis"],
     achievements: [
-      "Maintained 99.9% uptime on homelab logging infrastructure with automated log rotation scripts.",
-      "Successfully identified and mitigated 10+ simulated privilege escalation attacks."
+      "Successfully hardened Debian/Ubuntu bastions by disabling root SSH login and enforcing key-based authentication.",
+      "Automated system health checks and log inspection using custom shell scripts."
     ]
   }
 ];

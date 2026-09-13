@@ -1,42 +1,32 @@
-﻿export const achievements = [
+export const achievements = [
   {
     id: "ach-01",
-    title: "National Cyber Defense CTF — Top 10 Finalist",
-    category: "CTF Competition",
-    issuer: "Cyber Security League / National Event",
-    date: "2024",
-    description: "Competed against 350+ teams solving complex reverse engineering, web exploitation, and network packet forensic challenges within a 24-hour sprint.",
-    badge: "Top 3%",
-    link: "https://ctftime.org"
+    title: "GUVI | HCL Python Programming Certification Accreditation",
+    category: "Professional Certification",
+    issuer: "GUVI Geek Networks & HCL (Google for Education Partner)",
+    date: "August 2026",
+    description: "Successfully completed and qualified the assessment for 'Python Programming Zero to Hero: Complete Python Bootcamp' with verified credential ID 496037p7f84Z4N710K.",
+    badge: "Certified",
+    link: "https://www.guvi.in/certificate?id=496037p7f84Z4N710K"
   },
   {
     id: "ach-02",
-    title: "Smart Secure Hackathon — Best Security Tool Award",
-    category: "Hackathon",
-    issuer: "Tech Innovation Summit",
-    date: "2023",
-    description: "Built an automated API vulnerability scanner that detects exposed PII and authorization flaws in microservice architectures.",
-    badge: "Winner",
+    title: "Cyber Security Training & Internship Credentials",
+    category: "Industry Training",
+    issuer: "Phoenix Solution (Bangalore) & NUX Software Solutions (Coimbatore)",
+    date: "2025 — 2026",
+    description: "Successfully completed intensive technical programs in Linux system hardening, network security, and vulnerability assessment across enterprise simulation environments.",
+    badge: "Completed",
     link: ""
   },
   {
     id: "ach-03",
-    title: "Top 5% Ranking on TryHackMe",
-    category: "Platform Milestone",
-    issuer: "TryHackMe",
-    date: "2023 — Present",
-    description: "Completed 75+ hands-on rooms focusing on SOC Level 1, Pre-Security, Junior Penetration Tester, and Cyber Defense learning paths.",
-    badge: "Top 5%",
-    link: "https://tryhackme.com"
-  },
-  {
-    id: "ach-04",
-    title: "Lead Organizer — Campus Ethical Hacking Workshop",
-    category: "Leadership & Community",
-    issuer: "University Cyber Club",
-    date: "2023",
-    description: "Delivered hands-on sessions on Wireshark network packet carving and Web Application OWASP Top 10 vulnerabilities to 120+ attendees.",
-    badge: "Speaker",
-    link: ""
+    title: "Live Production AI & Security Tool Deployment",
+    category: "Engineering Milestone",
+    issuer: "Cloud Production Environment",
+    date: "2025 — 2026",
+    description: "Architected, containerized, and deployed the 'AI-Powered 1-to-1 Interview' system live on cloud infrastructure, along with the Smart Browser Security Assistant.",
+    badge: "Live System",
+    link: "https://ai-1-to-1-interview-1.onrender.com/"
   }
 ];
