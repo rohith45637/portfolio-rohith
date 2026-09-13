@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 export default function ScrollProgress() {
@@ -26,10 +26,10 @@ export default function ScrollProgress() {
 
   return (
     <>
-      {/* Top Subtle Scroll Progress Bar */}
+      {/* Top Subtle Scroll Progress Bar (Point 25: Blue -> Cyan -> Violet) */}
       <div className="fixed top-0 left-0 w-full h-[2px] z-50 bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-[#4F7CFF] to-[#7C5CFF] transition-all duration-75 ease-out"
+          className="h-full bg-gradient-to-r from-[#4F7CFF] via-[#22D3EE] to-[#8B5CF6] transition-all duration-75 ease-out shadow-[0_0_10px_rgba(34,211,238,0.5)]"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
 import { profile } from '../data/profile';
+import MagneticButton from './MagneticButton';
 
 export default function Resume() {
   return (
@@ -42,16 +43,16 @@ export default function Resume() {
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-4">
-              <a
+              <MagneticButton
                 href={profile.ctas.resume.href}
                 download="resume.pdf"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-[#07070A] font-bold text-sm hover:bg-[#E4E4E7] transition-all shadow-xl shadow-white/10 group cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[#07070A] group-hover:translate-y-0.5 transition-transform" />
                 <span>DOWNLOAD RESUME (PDF)</span>
-              </a>
+              </MagneticButton>
 
-              <a
+              <MagneticButton
                 href={profile.ctas.resume.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -59,7 +60,7 @@ export default function Resume() {
               >
                 <span>VIEW IN BROWSER</span>
                 <ArrowUpRight className="w-4 h-4 text-[#A1A1AA]" />
-              </a>
+              </MagneticButton>
             </div>
           </div>
 

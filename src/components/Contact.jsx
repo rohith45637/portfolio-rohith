@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { profile } from '../data/profile';
+import MagneticButton from './MagneticButton';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -25,7 +26,7 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
-              <span>10 / CONTACT</span>
+              <span>07 / CONTACT</span>
             </div>
             <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F5F5F5] tracking-tight leading-[1.05]">
               Let's<br />
@@ -60,17 +61,17 @@ export default function Contact() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg text-xs font-mono text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition"
+                  className="p-2.5 rounded-xl text-xs font-mono text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
                   title="Copy email to clipboard"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#32D583]" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-[#2DD4A8]" /> : <Copy className="w-4 h-4" />}
                 </button>
-                <a
+                <MagneticButton
                   href={`mailto:${profile.contact.email}`}
-                  className="p-2 rounded-lg text-[#A1A1AA] group-hover:text-white group-hover:translate-x-1 transition-all"
+                  className="p-2.5 rounded-xl text-[#A1A1AA] group-hover:text-white group-hover:translate-x-1 hover:bg-white/[0.06] transition-all cursor-pointer"
                 >
                   <ArrowUpRight className="w-6 h-6" />
-                </a>
+                </MagneticButton>
               </div>
             </div>
 
@@ -90,14 +91,14 @@ export default function Contact() {
                 </div>
               </div>
 
-              <a
+              <MagneticButton
                 href={profile.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg text-[#A1A1AA] group-hover:text-white group-hover:translate-x-1 transition-all"
+                className="p-2.5 rounded-xl text-[#A1A1AA] group-hover:text-white group-hover:translate-x-1 hover:bg-white/[0.06] transition-all cursor-pointer"
               >
                 <ArrowUpRight className="w-6 h-6" />
-              </a>
+              </MagneticButton>
             </div>
 
             {/* GitHub Link */}
@@ -116,14 +117,14 @@ export default function Contact() {
                 </div>
               </div>
 
-              <a
+              <MagneticButton
                 href={profile.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg text-[#A1A1AA] group-hover:text-white group-hover:translate-x-1 transition-all"
+                className="p-2.5 rounded-xl text-[#A1A1AA] group-hover:text-white group-hover:translate-x-1 hover:bg-white/[0.06] transition-all cursor-pointer"
               >
                 <ArrowUpRight className="w-6 h-6" />
-              </a>
+              </MagneticButton>
             </div>
 
           </div>

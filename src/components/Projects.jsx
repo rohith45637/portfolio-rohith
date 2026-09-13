@@ -15,6 +15,8 @@ export default function Projects() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
 
+  const [hasScrolled, setHasScrolled] = useState(false);
+
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -42,6 +44,9 @@ export default function Projects() {
             const total = projects.length;
             const current = Math.min(Math.floor(self.progress * total) + 1, total);
             setActiveIndex(current);
+            if (self.progress > 0.04) {
+              setHasScrolled(true);
+            }
           },
         },
       });
@@ -72,30 +77,44 @@ export default function Projects() {
       ref={sectionRef} 
       className="relative bg-[#07070A] border-t border-white/[0.08] lg:h-screen lg:flex lg:flex-col lg:justify-between py-20 lg:py-12 overflow-hidden"
     >
+      {/* Huge Low-Opacity Watermark Depth Layer (Point 21) */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-[0.03]">
+        <span className="text-[22vw] font-extrabold font-mono tracking-tighter text-white whitespace-nowrap">
+          PROJECTS
+        </span>
+      </div>
+
       {/* Subtle Aurora Ambient Glow */}
       <div className="absolute -top-40 left-1/4 w-96 h-96 bg-[#4F7CFF]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-40 right-1/4 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Top Header Bar inside section */}
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0 mb-6 lg:mb-4">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0 mb-6 lg:mb-4 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.06] pb-5">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-1">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
-              <span>02 / SELECTED PROJECTS</span>
+              <span>02 / REAL-TIME PROJECTS</span>
+              <span className="text-white/20">•</span>
+              <span className="text-[#A1A1AA]">MY REAL-TIME PROJECTS</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F5F5F5] tracking-tight">
               Engineered systems &amp; defensive tooling.
             </h2>
           </div>
 
-          {/* Desktop Progress Tracker & Quick Nav */}
+          {/* Desktop Progress Tracker & Quick Nav (Point 4: 01 ━━━━━━━ 04) */}
           <div className="hidden lg:flex items-center gap-6">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#A1A1AA]">
+            <div className="flex items-center gap-3 font-mono text-xs text-[#A1A1AA]">
               <span className="text-[#F5F5F5] font-bold text-sm">
                 {String(activeIndex).padStart(2, '0')}
               </span>
-              <span>/</span>
+              <div className="w-24 sm:w-32 h-[3px] bg-white/10 rounded-full overflow-hidden relative">
+                <div 
+                  className="h-full bg-gradient-to-r from-[#4F7CFF] via-[#22D3EE] to-[#8B5CF6] transition-all duration-200"
+                  style={{ width: `${(activeIndex / projects.length) * 100}%` }}
+                />
+              </div>
               <span>{String(projects.length).padStart(2, '0')}</span>
             </div>
 
@@ -115,8 +134,12 @@ export default function Projects() {
               ))}
             </div>
 
-            <div className="text-[11px] font-mono text-[#71717A] pl-2 border-l border-white/10">
-              SCROLL DOWN TO ADVANCE →
+            {/* Fading Scroll Label (Point 4) */}
+            <div className={`text-[11px] font-mono pl-3 border-l border-white/10 transition-all duration-500 flex items-center gap-1.5 ${
+              hasScrolled ? 'text-[#71717A] opacity-40' : 'text-[#22D3EE] opacity-100'
+            }`}>
+              <span>SCROLL TO EXPLORE</span>
+              <ArrowRight className="w-3 h-3" />
             </div>
           </div>
         </div>

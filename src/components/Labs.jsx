@@ -57,7 +57,7 @@ function TiltLabCard({ lab }) {
 
       {/* Card Header: Platform & Difficulty */}
       <div>
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.06] text-xs font-mono">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.06] text-xs font-mono mb-3">
           <span className="text-[#A1A1AA] flex items-center gap-1.5">
             <Activity className="w-3 h-3 text-[#22D3EE]" />
             <span>{lab.platform}</span>
@@ -67,15 +67,30 @@ function TiltLabCard({ lab }) {
           </span>
         </div>
 
+        {/* Screenshot Preview if available */}
+        {lab.screenshot && (
+          <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#07070A] border border-white/[0.06] mb-3 group/img">
+            <img
+              src={lab.screenshot}
+              alt={lab.title}
+              className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
+              onError={(e) => {
+                e.target.src = '/images/labs/incident-response.svg';
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0E1017]/80 via-transparent to-transparent pointer-events-none" />
+          </div>
+        )}
+
         {/* Title & Category */}
-        <div className="pt-3">
+        <div className="pt-1">
           <div className="text-[10px] font-mono text-[#22D3EE] uppercase tracking-widest mb-1">
             {lab.category}
           </div>
           <h3 className="text-lg font-bold text-[#F5F5F5] group-hover:text-[#4F7CFF] transition-colors leading-snug">
             {lab.title}
           </h3>
-          <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed line-clamp-3">
+          <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed line-clamp-2">
             {lab.result}
           </p>
         </div>
@@ -112,15 +127,28 @@ function TiltLabCard({ lab }) {
   );
 }
 
+const LAB_FILTER_TABS = ['ALL', 'SOC', 'BLUE TEAM', 'WEB', 'NETWORK', 'CTF', 'FORENSICS'];
+
 export default function Labs() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [selectedDifficulty, setSelectedDifficulty] = useState('All');
   const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'table'
 
   const filteredLabs = useMemo(() => {
     return labs.filter((lab) => {
-      const categoryMatch = selectedCategory === 'All' || lab.category.toLowerCase() === selectedCategory.toLowerCase();
+      const cat = lab.category.toLowerCase();
+      let categoryMatch = false;
+
+      if (selectedCategory === 'ALL') categoryMatch = true;
+      else if (selectedCategory === 'SOC' && cat.includes('soc')) categoryMatch = true;
+      else if (selectedCategory === 'BLUE TEAM' && cat.includes('blue')) categoryMatch = true;
+      else if (selectedCategory === 'WEB' && cat.includes('web')) categoryMatch = true;
+      else if (selectedCategory === 'NETWORK' && cat.includes('network')) categoryMatch = true;
+      else if (selectedCategory === 'CTF' && cat.includes('ctf')) categoryMatch = true;
+      else if (selectedCategory === 'FORENSICS' && cat.includes('forensic')) categoryMatch = true;
+      else if (cat === selectedCategory.toLowerCase()) categoryMatch = true;
+
       const difficultyMatch = selectedDifficulty === 'All' || lab.difficulty.toLowerCase() === selectedDifficulty.toLowerCase();
       const query = searchQuery.toLowerCase().trim();
       const textMatch = !query || (
@@ -135,7 +163,7 @@ export default function Labs() {
   }, [searchQuery, selectedCategory, selectedDifficulty]);
 
   return (
-    <section id="labs" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-[#07070A]">
+    <section id="labs" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-gradient-to-b from-[#07070A] via-[#0B0D18] to-[#0E0E1A] overflow-hidden">
       {/* Aurora Ambient Background Light */}
       <div className="absolute top-1/3 -right-40 w-96 h-96 bg-[#22D3EE]/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -left-40 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />
@@ -200,14 +228,14 @@ export default function Labs() {
           </div>
 
           {/* Category & Difficulty Filters */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-            {['All', 'SOC Labs', 'Network Security', 'Web Security', 'Digital Forensics'].map((cat) => (
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+            {LAB_FILTER_TABS.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#4F7CFF] text-white font-semibold'
+                    ? 'bg-[#4F7CFF] text-white font-semibold shadow-md shadow-[#4F7CFF]/20 border border-[#4F7CFF]'
                     : 'bg-[#0E1017] text-[#A1A1AA] hover:text-white border border-white/[0.06]'
                 }`}
               >
@@ -222,12 +250,11 @@ export default function Labs() {
             >
               {labDifficulties.map((diff) => (
                 <option key={diff} value={diff}>
-                  Difficulty: {diff}
+                  Level: {diff}
                 </option>
               ))}
             </select>
           </div>
-
         </div>
 
         {/* 1. Interactive 3D Tilt Cards View (Default) */}

@@ -35,10 +35,17 @@ function App() {
         {/* 01 — About Me (Sticky storytelling chapter view) */}
         <About />
 
-        {/* 02 — Selected Projects (Pinned horizontal showcase) */}
+        {/* Section Transition Typography: ABOUT -> PROJECTS (Point 7) */}
+        <div className="py-12 sm:py-16 text-center relative overflow-hidden select-none pointer-events-none border-t border-white/[0.04]">
+          <span className="text-4xl sm:text-6xl md:text-8xl font-black font-mono tracking-widest text-white/[0.04] uppercase">
+            SELECTED WORK
+          </span>
+        </div>
+
+        {/* 02 — Real-Time Projects (Pinned horizontal showcase) */}
         <Projects />
 
-        {/* High-Impact Philosophy Statement */}
+        {/* High-Impact Philosophy Statement (Point 20) */}
         <Statement 
           primary="SECURITY IS NOT A FEATURE." 
           secondary="IT IS THE FOUNDATIONAL ARCHITECTURE." 
@@ -47,25 +54,32 @@ function App() {
         {/* 03 — Security Labs (Interactive 3D Tilt Cards & Telemetry) */}
         <Labs />
 
-        {/* 04 — Skills & Proficiencies */}
+        {/* 04 — Skills & Proficiencies (Interactive Tool Inspector HUD) */}
         <Skills />
 
-        {/* 05 — Certifications & Accreditations */}
+        {/* Reverse Technical Ticker Marquee (Point 18) */}
+        <Marquee reverse={true} />
+
+        {/* 05 — Certifications & Accreditations (Premium Gallery & Lightbox) */}
         <Certifications />
+
+        {/* Second Scroll-Reveal Typography Statement (Point 20) */}
+        <Statement 
+          primary="LEARN. BUILD. SECURE. REPEAT." 
+          secondary="CONTINUOUS DEFENSIVE ENGINEERING & TELEMETRY RESEARCH." 
+        />
 
         {/* 06 — Professional Experience */}
         <Experience />
 
-        {/* 07 — Education */}
+        {/* Academic Foundation & Achievements */}
         <Education />
-
-        {/* 08 — Achievements & Honors */}
         <Achievements />
 
-        {/* 09 — Official Resume Block */}
+        {/* Official Resume Block with Magnetic CTAs */}
         <Resume />
 
-        {/* 10 — Contact Block */}
+        {/* 07 — Contact Block */}
         <Contact />
       </main>
 
