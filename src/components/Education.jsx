@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { education } from '../data/education';
 
 export default function Education() {
@@ -8,8 +8,9 @@ export default function Education() {
         
         {/* Section Header */}
         <div className="text-left mb-10">
-          <div className="text-xs font-mono text-[#A1A1AA] tracking-widest uppercase mb-2">
-            07 / EDUCATION
+          <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
+            <span>08 / EDUCATION</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F5F5F5] tracking-tight">
             Academic foundation.

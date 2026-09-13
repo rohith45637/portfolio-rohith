@@ -5,6 +5,7 @@ import { profile } from '../data/profile';
 const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Internships', href: '#internships' },
   { label: 'Labs', href: '#labs' },
   { label: 'Skills', href: '#skills' },
   { label: 'Certifications', href: '#certifications' },

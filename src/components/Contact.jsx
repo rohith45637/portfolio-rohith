@@ -26,7 +26,7 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
-              <span>10 / CONTACT</span>
+              <span>11 / CONTACT</span>
             </div>
             <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F5F5F5] tracking-tight leading-[1.05]">
               Let's<br />

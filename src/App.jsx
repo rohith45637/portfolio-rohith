@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
+import Internships from './components/Internships';
 import Labs from './components/Labs';
 import Skills from './components/Skills';
 import Certifications from './components/Certifications';
@@ -35,7 +36,7 @@ function App() {
         {/* 01 — About Me (Sticky storytelling chapter view) */}
         <About />
 
-        {/* Section Transition Typography: ABOUT -> PROJECTS (Point 7) */}
+        {/* Section Transition Typography: ABOUT -> PROJECTS */}
         <div className="py-12 sm:py-16 text-center relative overflow-hidden select-none pointer-events-none border-t border-white/[0.04]">
           <span className="text-4xl sm:text-6xl md:text-8xl font-black font-mono tracking-widest text-white/[0.04] uppercase">
             SELECTED WORK
@@ -45,41 +46,46 @@ function App() {
         {/* 02 — Real-Time Projects (Pinned horizontal showcase) */}
         <Projects />
 
-        {/* High-Impact Philosophy Statement (Point 20) */}
+        {/* 03 — Internships (Practical Training & Cybersecurity Experience) */}
+        <Internships />
+
+        {/* High-Impact Philosophy Statement */}
         <Statement 
           primary="SECURITY IS NOT A FEATURE." 
           secondary="IT IS THE FOUNDATIONAL ARCHITECTURE." 
         />
 
-        {/* 03 — Security Labs (Interactive 3D Tilt Cards & Telemetry) */}
+        {/* 04 — Security Labs (Interactive 3D Tilt Cards & Telemetry) */}
         <Labs />
 
-        {/* 04 — Skills & Proficiencies (Interactive Tool Inspector HUD) */}
+        {/* 05 — Skills & Proficiencies (Interactive Tool Inspector HUD) */}
         <Skills />
 
-        {/* Reverse Technical Ticker Marquee (Point 18) */}
+        {/* Reverse Technical Ticker Marquee */}
         <Marquee reverse={true} />
 
-        {/* 05 — Certifications & Accreditations (Premium Gallery & Lightbox) */}
+        {/* 06 — Certifications & Accreditations (Premium Gallery & Lightbox) */}
         <Certifications />
 
-        {/* Second Scroll-Reveal Typography Statement (Point 20) */}
+        {/* Second Scroll-Reveal Typography Statement */}
         <Statement 
           primary="LEARN. BUILD. SECURE. REPEAT." 
           secondary="CONTINUOUS DEFENSIVE ENGINEERING & TELEMETRY RESEARCH." 
         />
 
-        {/* 06 — Professional Experience */}
+        {/* 07 — Professional Experience */}
         <Experience />
 
-        {/* Academic Foundation & Achievements */}
+        {/* 08 — Academic Foundation */}
         <Education />
+
+        {/* 09 — Achievements & Honors */}
         <Achievements />
 
-        {/* Official Resume Block with Magnetic CTAs */}
+        {/* 10 — Official Resume Block with Magnetic CTAs */}
         <Resume />
 
-        {/* 07 — Contact Block */}
+        {/* 11 — Contact Block */}
         <Contact />
       </main>
 

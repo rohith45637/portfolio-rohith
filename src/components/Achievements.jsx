@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { achievements } from '../data/achievements';
 
@@ -11,8 +11,9 @@ export default function Achievements() {
         
         {/* Section Header */}
         <div className="text-left mb-14">
-          <div className="text-xs font-mono text-[#A1A1AA] tracking-widest uppercase mb-2">
-            08 / ACHIEVEMENTS &amp; HONORS
+          <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
+            <span>09 / ACHIEVEMENTS &amp; HONORS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F5F5F5] tracking-tight">
             Competitive honors &amp; milestones.

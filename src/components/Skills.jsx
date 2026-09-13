@@ -145,7 +145,7 @@ export default function Skills() {
         <div className="text-left mb-14">
           <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
-            <span>04 / SKILLS &amp; PROFICIENCIES</span>
+            <span>05 / SKILLS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F5F5F5] tracking-tight">
             Security disciplines &amp; interactive telemetry.

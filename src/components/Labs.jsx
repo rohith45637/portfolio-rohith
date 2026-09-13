@@ -175,7 +175,7 @@ export default function Labs() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
-              <span>03 / SECURITY LABS</span>
+              <span>04 / CYBERSECURITY LABS</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F5F5F5] tracking-tight">
               Documented telemetry &amp; simulations.

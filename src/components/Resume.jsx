@@ -19,7 +19,7 @@ export default function Resume() {
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
-              <span>09 / OFFICIAL RESUME</span>
+              <span>10 / OFFICIAL RESUME</span>
             </div>
 
             <div className="flex items-center gap-3 text-[11px] font-mono text-[#A1A1AA]">
