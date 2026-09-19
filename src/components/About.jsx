@@ -1,6 +1,7 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ShieldCheck, Terminal, BookOpen, Compass } from 'lucide-react';
 import { profile } from '../data/profile';
+import SectionWatermark from './SectionWatermark';
 
 const chapters = [
   {
@@ -54,8 +55,11 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" className="py-28 md:py-36 border-t border-white/[0.08] relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-28 md:py-36 border-t border-white/[0.08] relative overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="ABOUT" theme="blue-cyan" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Sticky Storytelling Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 text-left">

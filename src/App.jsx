@@ -16,17 +16,17 @@ import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import Marquee from './components/Marquee';
 import Statement from './components/Statement';
-
 function App() {
   return (
     <div className="min-h-screen bg-[#07070A] text-[#F5F5F5] relative selection:bg-[#4F7CFF]/20 selection:text-[#4F7CFF]">
+
       {/* Subtle Top Scroll Progress & Back to Top */}
       <ScrollProgress />
 
       {/* Floating Pill Navbar */}
       <Navbar />
 
-      <main>
+      <main className="relative z-10">
         {/* Hero Section with Information Strip */}
         <Hero />
 

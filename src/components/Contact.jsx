@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { profile } from '../data/profile';
 import MagneticButton from './MagneticButton';
+import SectionWatermark from './SectionWatermark';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -13,7 +14,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-[#07070A] overflow-hidden">
+    <section id="contact" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-transparent overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="CONTACT" theme="blue-cyan-violet" />
+
       {/* Aurora Ambient Glow */}
       <div className="absolute top-1/2 -left-32 w-80 h-80 bg-[#4F7CFF]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/4 -right-32 w-80 h-80 bg-[#2DD4A8]/5 rounded-full blur-[120px] pointer-events-none" />

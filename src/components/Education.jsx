@@ -1,10 +1,14 @@
 import React from 'react';
 import { education } from '../data/education';
+import SectionWatermark from './SectionWatermark';
 
 export default function Education() {
   return (
-    <section id="education" className="py-20 md:py-24 border-t border-white/[0.08] relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="education" className="py-20 md:py-24 border-t border-white/[0.08] relative overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="EDUCATION" theme="blue-violet" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-left mb-10">

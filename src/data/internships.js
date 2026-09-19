@@ -35,14 +35,16 @@ export const internships = [
     duration: "03 Jan 2026 — 03 Feb 2026",
     startDate: "03 Jan 2026",
     endDate: "03 Feb 2026",
-    description: "Completed a Cyber Security internship at Eduphoenix Private Limited / Phoenix Solutions.",
+    description: "Completed an internship with expertise in the field of Cyber Security at Eduphoenix Private Limited / Phoenix Solutions.",
     certificateDetails: [
-      "Internship completion certificate",
-      "Cyber Security",
+      "Company: PHOENIX SOLUTIONS",
+      "Student: S ROHITH",
+      "Field: Cyber Security",
       "03/01/2026 — 03/02/2026"
     ],
     accent: "violet", // Violet + Blue
-    certificateImage: "",
-    certificatePdf: ""
+    certificate: "/images/certificates/phoenix-internship-certificate.pdf",
+    certificateImage: "/images/certificates/phoenix-internship-certificate.jpg",
+    certificatePdf: "/images/certificates/phoenix-internship-certificate.pdf"
   }
 ];

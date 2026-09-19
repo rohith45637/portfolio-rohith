@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Terminal, Shield, Activity, CheckCircle2, ChevronRight } from 'lucide-react';
 import { skillCategories } from '../data/skills';
+import SectionWatermark from './SectionWatermark';
 
 // Rich contextual metadata for cybersecurity tools & engineering proficiencies
 const toolIntelligence = {
@@ -134,7 +135,10 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-[#07070A]">
+    <section id="skills" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-transparent overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="SKILLS" theme="violet-blue" />
+
       {/* Background Aurora Lighting */}
       <div className="absolute top-1/4 -left-40 w-96 h-96 bg-[#4F7CFF]/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-40 w-96 h-96 bg-[#2DD4A8]/5 rounded-full blur-[140px] pointer-events-none" />

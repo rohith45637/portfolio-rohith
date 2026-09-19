@@ -5,6 +5,7 @@ import { ArrowUpRight, ArrowRight, BookOpen, Terminal } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { projects } from '../data/projects';
 import Modal from './Modal';
+import SectionWatermark from './SectionWatermark';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,14 +76,10 @@ export default function Projects() {
     <section 
       id="projects" 
       ref={sectionRef} 
-      className="relative bg-[#07070A] border-t border-white/[0.08] lg:h-screen lg:flex lg:flex-col lg:justify-between py-20 lg:py-12 overflow-hidden"
+      className="relative bg-transparent border-t border-white/[0.08] lg:h-screen lg:flex lg:flex-col lg:justify-between py-20 lg:py-12 overflow-hidden"
     >
-      {/* Huge Low-Opacity Watermark Depth Layer (Point 21) */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-[0.03]">
-        <span className="text-[22vw] font-extrabold font-mono tracking-tighter text-white whitespace-nowrap">
-          PROJECTS
-        </span>
-      </div>
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="PROJECTS" theme="blue-violet" />
 
       {/* Subtle Aurora Ambient Glow */}
       <div className="absolute -top-40 left-1/4 w-96 h-96 bg-[#4F7CFF]/5 rounded-full blur-[120px] pointer-events-none" />

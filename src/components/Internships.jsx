@@ -1,10 +1,32 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MapPin, Calendar, ArrowUpRight, ShieldCheck, Award, Eye, Download } from 'lucide-react';
+import { MapPin, Calendar, ArrowUpRight, ShieldCheck, Award, Eye, Download, ZoomIn, ZoomOut } from 'lucide-react';
 import { internships } from '../data/internships';
 import Modal from './Modal';
+import SectionWatermark from './SectionWatermark';
+
+const getCertImage = (cert) => {
+  if (!cert) return '';
+  if (cert.certificateImage) return cert.certificateImage;
+  if (cert.certificate) {
+    return cert.certificate.endsWith('.pdf')
+      ? cert.certificate.replace(/\.pdf$/i, '.jpg')
+      : cert.certificate;
+  }
+  return '';
+};
+
+const getCertPdf = (cert) => {
+  if (!cert) return '';
+  if (cert.certificatePdf) return cert.certificatePdf;
+  if (cert.certificate && cert.certificate.endsWith('.pdf')) {
+    return cert.certificate;
+  }
+  return '';
+};
 
 export default function Internships() {
   const [previewCert, setPreviewCert] = useState(null);
+  const [zoom, setZoom] = useState(1);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -29,18 +51,14 @@ export default function Internships() {
     <section 
       id="internships" 
       ref={sectionRef}
-      className="py-24 md:py-32 border-t border-white/[0.08] relative bg-[#07070A] overflow-hidden"
+      className="py-24 md:py-32 border-t border-white/[0.08] relative bg-transparent overflow-hidden"
     >
       {/* Background Ambient Aurora Lights */}
       <div className="absolute top-1/3 -left-36 w-80 h-80 bg-[#4F7CFF]/5 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-36 w-80 h-80 bg-[#8B5CF6]/5 rounded-full blur-[130px] pointer-events-none" />
 
-      {/* Watermark Depth Layer */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-[0.02]">
-        <span className="text-[18vw] font-black font-mono tracking-tighter text-white whitespace-nowrap">
-          INTERNSHIPS
-        </span>
-      </div>
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="INTERNSHIPS" theme="cyan-blue" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -60,16 +78,6 @@ export default function Internships() {
 
         {/* Timeline Container */}
         <div className="relative max-w-4xl mx-auto">
-          
-          {/* Vertical Timeline Connector Line (Desktop Center, Mobile Left) */}
-          <div className="absolute left-4 md:left-1/2 top-4 bottom-8 w-[2px] -translate-x-1/2 bg-white/[0.08] pointer-events-none">
-            {/* Animated Progress Gradient Line */}
-            <div 
-              className={`w-full h-full bg-gradient-to-b from-[#22D3EE] via-[#4F7CFF] to-[#8B5CF6] transition-transform duration-1000 ease-out origin-top ${
-                isVisible ? 'scale-y-100' : 'scale-y-0'
-              }`}
-            />
-          </div>
 
           <div className="space-y-14 md:space-y-20">
             {internships.map((item, idx) => {
@@ -189,14 +197,17 @@ export default function Internships() {
                       </div>
 
                       {/* Action Button: VIEW CERTIFICATE (Only when real certificate is available) */}
-                      {item.certificateImage && (
+                      {(item.certificateImage || item.certificate) && (
                         <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between">
                           <span className="text-[11px] font-mono text-[#71717A]">
                             OFFICIAL CERTIFICATE ON FILE
                           </span>
                           
                           <button
-                            onClick={() => setPreviewCert(item)}
+                            onClick={() => {
+                              setPreviewCert(item);
+                              setZoom(1);
+                            }}
                             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer shadow-lg ${
                               isNux
                                 ? 'bg-[#22D3EE] text-[#07070A] hover:bg-[#06B6D4] shadow-[#22D3EE]/20'
@@ -230,62 +241,151 @@ export default function Internships() {
       </div>
 
       {/* Certificate Lightbox Modal */}
-      {previewCert && (
-        <Modal
-          isOpen={Boolean(previewCert)}
-          onClose={() => setPreviewCert(null)}
-          title={`INTERNSHIP CERTIFICATE // ${previewCert.company}`}
-        >
-          <div className="space-y-4 text-left">
-            <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-[#0A0A0B]">
-              <img
-                src={previewCert.certificateImage}
-                alt={`${previewCert.company} Certificate`}
-                className="w-full h-auto object-contain"
-              />
-            </div>
+      {previewCert && (() => {
+        const certImage = getCertImage(previewCert);
+        const certPdf = getCertPdf(previewCert);
+        const isViolet = previewCert.accent === 'violet';
+        const pdfFileName = certPdf ? (certPdf.split('/').pop() || `${previewCert.id}-certificate.pdf`) : `${previewCert.id}-certificate.pdf`;
 
-            <div className="p-4 rounded-xl bg-[#17171A] border border-white/[0.06] space-y-2 text-xs font-mono">
-              <div className="flex justify-between">
-                <span className="text-[#71717A]">ORGANIZATION:</span>
-                <span className="text-white font-semibold">{previewCert.company}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#71717A]">PROGRAM:</span>
-                <span className="text-white">{previewCert.role}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#71717A]">TIMEFRAME:</span>
-                <span className="text-[#22D3EE]">{previewCert.duration}</span>
-              </div>
-            </div>
+        const handleZoomIn = (e) => {
+          e.stopPropagation();
+          setZoom((prev) => Math.min(Number((prev + 0.35).toFixed(2)), 2.5));
+        };
+        const handleZoomOut = (e) => {
+          e.stopPropagation();
+          setZoom((prev) => Math.max(Number((prev - 0.35).toFixed(2)), 1));
+        };
+        const handleResetZoom = (e) => {
+          e.stopPropagation();
+          setZoom(1);
+        };
+        const handleToggleZoom = () => {
+          setZoom((prev) => (prev === 1 ? 1.5 : 1));
+        };
 
-            {previewCert.certificatePdf && (
-              <div className="pt-2 flex items-center gap-3">
-                <a
-                  href={previewCert.certificatePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#22D3EE] text-[#07070A] font-mono text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#06B6D4] transition"
+        return (
+          <Modal
+            isOpen={Boolean(previewCert)}
+            onClose={() => {
+              setPreviewCert(null);
+              setZoom(1);
+            }}
+            title={`INTERNSHIP CERTIFICATE // ${previewCert.company}`}
+            maxWidth="max-w-4xl"
+          >
+            <div className="space-y-4 text-left">
+              {/* Zoom Controls & Quality Indicator */}
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-[#A1A1AA]">
+                  <span className="w-2 h-2 rounded-full bg-[#2DD4A8] animate-pulse" />
+                  <span>VERIFIED RECORD // 100% UNMODIFIED SCAN</span>
+                </div>
+
+                <div className="flex items-center gap-1.5 bg-[#0A0A0C] border border-white/[0.08] rounded-xl p-1">
+                  <button
+                    onClick={handleZoomOut}
+                    disabled={zoom <= 1}
+                    title="Zoom Out"
+                    aria-label="Zoom Out"
+                    className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-white/[0.08] disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
+                  >
+                    <ZoomOut className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={handleResetZoom}
+                    title="Reset Zoom"
+                    aria-label="Reset Zoom"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-[#A1A1AA] hover:text-white hover:bg-white/[0.08] transition cursor-pointer"
+                  >
+                    {Math.round(zoom * 100)}%
+                  </button>
+                  <button
+                    onClick={handleZoomIn}
+                    disabled={zoom >= 2.5}
+                    title="Zoom In"
+                    aria-label="Zoom In"
+                    className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-white/[0.08] disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Certificate Image Viewport with Pan/Zoom & Strict Aspect Ratio */}
+              <div 
+                className="relative rounded-xl overflow-auto border border-white/[0.08] bg-[#07070A] max-h-[62vh] sm:max-h-[68vh] p-2 sm:p-4 flex items-center justify-center transition-colors select-none"
+                style={{ cursor: zoom === 1 ? 'zoom-in' : 'zoom-out' }}
+                onClick={handleToggleZoom}
+                title={zoom === 1 ? 'Click certificate to zoom in' : 'Click certificate to zoom out'}
+              >
+                <div 
+                  className="transition-transform duration-200 ease-out origin-top inline-block"
+                  style={{ transform: `scale(${zoom})` }}
                 >
-                  <Eye className="w-4 h-4" />
-                  <span>Open Full PDF</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={previewCert.certificatePdf}
-                  download="nux-internship-certificate.pdf"
-                  className="py-2.5 px-4 rounded-xl bg-white/[0.06] text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.12] transition"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download</span>
-                </a>
+                  <img
+                    src={certImage}
+                    alt={`${previewCert.company} Certificate`}
+                    className="max-w-full max-h-[58vh] sm:max-h-[64vh] w-auto h-auto object-contain mx-auto rounded shadow-2xl pointer-events-none"
+                  />
+                </div>
               </div>
-            )}
-          </div>
-        </Modal>
-      )}
+
+              {/* Certificate Metadata Strip */}
+              <div className="p-4 rounded-xl bg-[#17171A] border border-white/[0.06] space-y-2 text-xs font-mono">
+                <div className="flex justify-between">
+                  <span className="text-[#71717A]">ORGANIZATION:</span>
+                  <span className="text-white font-semibold">{previewCert.company}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#71717A]">PROGRAM:</span>
+                  <span className="text-white">{previewCert.role}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#71717A]">TIMEFRAME:</span>
+                  <span className={isViolet ? 'text-[#A78BFA]' : 'text-[#22D3EE]'}>
+                    {previewCert.duration}
+                  </span>
+                </div>
+                {previewCert.location && (
+                  <div className="flex justify-between">
+                    <span className="text-[#71717A]">LOCATION:</span>
+                    <span className="text-[#E4E4E7]">{previewCert.location}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Actions: Full PDF & Download */}
+              {certPdf && (
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                  <a
+                    href={certPdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full sm:flex-1 py-2.5 px-4 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-2 transition ${
+                      isViolet
+                        ? 'bg-[#8B5CF6] text-white hover:bg-[#7C3AED] shadow-lg shadow-[#8B5CF6]/20'
+                        : 'bg-[#22D3EE] text-[#07070A] hover:bg-[#06B6D4] shadow-lg shadow-[#22D3EE]/20'
+                    }`}
+                  >
+                    <Eye className="w-4 h-4" />
+                    <span>Open Full PDF</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+
+                  <a
+                    href={certPdf}
+                    download={pdfFileName}
+                    className="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-white/[0.06] text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.12] transition"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download PDF</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </Modal>
+        );
+      })()}
     </section>
   );
 }

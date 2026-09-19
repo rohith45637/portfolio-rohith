@@ -2,11 +2,15 @@ import React from 'react';
 import { ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
 import { profile } from '../data/profile';
 import MagneticButton from './MagneticButton';
+import SectionWatermark from './SectionWatermark';
 
 export default function Resume() {
   return (
-    <section id="resume" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-[#07070A]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="resume" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-transparent overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="RESUME" theme="blue-cyan" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Strong Editorial Resume Block */}
         <div className="rounded-3xl bg-gradient-to-br from-[#0E1017] via-[#11131A] to-[#0E1017] border border-white/[0.12] p-8 sm:p-14 text-left relative overflow-hidden shadow-2xl">

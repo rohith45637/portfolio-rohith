@@ -1,10 +1,14 @@
 import React from 'react';
 import { experiences } from '../data/experience';
+import SectionWatermark from './SectionWatermark';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 md:py-32 border-t border-white/[0.08] relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-24 md:py-32 border-t border-white/[0.08] relative overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="EXPERIENCE" theme="blue-cyan" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-left mb-14">

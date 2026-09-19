@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { Search, ArrowUpRight, LayoutGrid, Table as TableIcon, Activity } from 'lucide-react';
 import { labs, labDifficulties } from '../data/labs';
+import SectionWatermark from './SectionWatermark';
 
 function TiltLabCard({ lab }) {
   const cardRef = useRef(null);
@@ -163,7 +164,10 @@ export default function Labs() {
   }, [searchQuery, selectedCategory, selectedDifficulty]);
 
   return (
-    <section id="labs" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-gradient-to-b from-[#07070A] via-[#0B0D18] to-[#0E0E1A] overflow-hidden">
+    <section id="labs" className="py-24 md:py-32 border-t border-white/[0.08] relative bg-gradient-to-b from-transparent via-[#0B0D18]/30 to-transparent overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="LABS" theme="cyan-violet" />
+
       {/* Aurora Ambient Background Light */}
       <div className="absolute top-1/3 -right-40 w-96 h-96 bg-[#22D3EE]/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -left-40 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />

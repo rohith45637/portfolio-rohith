@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { achievements } from '../data/achievements';
+import SectionWatermark from './SectionWatermark';
 
 export default function Achievements() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
-    <section id="achievements" className="py-24 md:py-32 border-t border-white/[0.08] relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="achievements" className="py-24 md:py-32 border-t border-white/[0.08] relative overflow-hidden">
+      {/* Huge Section Background Title with Clipped Light Sweep */}
+      <SectionWatermark text="ACHIEVEMENTS" theme="violet-magenta" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-left mb-14">
