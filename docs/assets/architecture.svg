@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">portfolio-rohith — Verified Architecture Diagram</title>
+  <rect x="0" y="0" width="1200" height="440" fill="#151515"/>
+
+  <!-- Outer Layered 3D Frame -->
+  <rect x="20" y="20" width="1164" height="404" rx="14" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="12" y="12" width="1164" height="404" rx="14" fill="#151515" stroke="#C58B62" stroke-width="2.25"/>
+
+  <!-- Header -->
+  <text x="36" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#C58B62">VERIFIED SYSTEM ARCHITECTURE // PORTFOLIO-ROHITH</text>
+  <text x="1152" y="46" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#E5E7EB">src/data/*.js -&gt; 11 Section Components -&gt; dist/ -&gt; Render Static Site</text>
+  <line x1="36" y1="60" x2="1152" y2="60" stroke="#C58B62" stroke-width="1.25"/>
+
+  <!-- Architecture Nodes -->
+  <rect x="42" y="92" width="330" height="290" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="36" y="86" width="330" height="290" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.25"/>
+  <rect x="36" y="102" width="4" height="258" fill="#C58B62"/>
+  <text x="54" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#C58B62">01 // DATA &amp; ASSETS</text>
+  <text x="54" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#E5E7EB">Centralized Modules</text>
+  <line x1="54" y1="150" x2="348" y2="150" stroke="#C58B62" stroke-width="1.25"/>
+  <rect x="260" y="100" width="92" height="22" rx="4" fill="#C58B62"/>
+  <text x="306.0" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#151515">DATA</text>
+  <text x="54" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">src/data/profile.js &amp; skills.js</text>
+  <text x="54" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">projects.js, labs.js, internships.js</text>
+  <text x="54" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">certificates.js, education.js</text>
+  <text x="54" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">public/resume.pdf &amp; certs</text>
+  <text x="54" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">public/_redirects (SPA 200)</text>
+  <rect x="442" y="92" width="340" height="290" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="436" y="86" width="340" height="290" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.25"/>
+  <rect x="436" y="102" width="4" height="258" fill="#C58B62"/>
+  <text x="454" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#C58B62">02 // UI &amp; MOTION</text>
+  <text x="454" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#E5E7EB">React 19 + GSAP App</text>
+  <line x1="454" y1="150" x2="758" y2="150" stroke="#C58B62" stroke-width="1.25"/>
+  <rect x="670" y="100" width="92" height="22" rx="4" fill="#C58B62"/>
+  <text x="716.0" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#151515">SPA</text>
+  <text x="454" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">src/App.jsx (11 Sections)</text>
+  <text x="454" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">Hero, About, Projects, Labs</text>
+  <text x="454" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">Internships, Certs, Contact</text>
+  <text x="454" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">GSAP ScrollTrigger &amp; Marquee</text>
+  <text x="454" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">Tailwind CSS v4 + Lucide</text>
+  <rect x="852" y="92" width="306" height="290" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="846" y="86" width="306" height="290" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.25"/>
+  <rect x="846" y="102" width="4" height="258" fill="#C58B62"/>
+  <text x="864" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#C58B62">03 // BUILD &amp; HOSTING</text>
+  <text x="864" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#E5E7EB">Vite 8 -&gt; Render</text>
+  <line x1="864" y1="150" x2="1134" y2="150" stroke="#C58B62" stroke-width="1.25"/>
+  <rect x="1046" y="100" width="92" height="22" rx="4" fill="#C58B62"/>
+  <text x="1092.0" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#151515">LIVE</text>
+  <text x="864" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">oxlint: 0 warn / 0 errors</text>
+  <text x="864" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">vite build -&gt; dist/ bundle</text>
+  <text x="864" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">index.html + CSS + JS chunks</text>
+  <text x="864" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">Static Host: Render</text>
+  <text x="864" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#E5E7EB">portfolio-rohith-r7fx.onrender.com</text>
+
+  <!-- Flow Connectors -->
+  <line x1="366" y1="230" x2="430" y2="230" stroke="#C58B62" stroke-width="2"/>
+  <polygon points="436,230 428,225 428,235" fill="#C58B62"/>
+  <text x="401.0" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#C58B62">PROPS</text>
+  <line x1="776" y1="230" x2="840" y2="230" stroke="#C58B62" stroke-width="2"/>
+  <polygon points="846,230 838,225 838,235" fill="#C58B62"/>
+  <text x="811.0" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#C58B62">DIST</text>
+</svg>
