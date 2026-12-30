@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="tech-card-title">
+  <title id="tech-card-title">portfolio-rohith — Verified Stack &amp; Verification Card</title>
+  <rect x="0" y="0" width="1200" height="280" fill="#151515"/>
+    <!-- Column 1 -->
+  <rect x="20" y="20" width="374" height="244" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <rect x="12" y="12" width="374" height="244" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.5"/>
+  <rect x="12" y="30" width="5" height="208" fill="#C58B62"/>
+  <text x="34" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#C58B62">01 // FRONTEND STACK</text>
+  <text x="34" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#E5E7EB">Modern React &amp; Motion</text>
+  <line x1="34" y1="84" x2="364" y2="84" stroke="#C58B62" stroke-width="1.25"/>
+    <rect x="34" y="102" width="330" height="36" rx="7" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="199" y="125" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#E5E7EB">React 19.2.8 + Vite 8.3.0</text>
+  <rect x="34" y="150" width="330" height="36" rx="7" fill="#C58B62" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="199" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#151515">Tailwind CSS v4 + GSAP 3.15</text>
+  <rect x="34" y="198" width="330" height="36" rx="7" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="199" y="221" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#E5E7EB">Lucide React 1.45 Icons</text>
+  <!-- Column 2 -->
+  <rect x="416" y="20" width="374" height="244" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <rect x="408" y="12" width="374" height="244" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.5"/>
+  <rect x="408" y="30" width="5" height="208" fill="#C58B62"/>
+  <text x="430" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#C58B62">02 // CONTENT &amp; HOSTING</text>
+  <text x="430" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#E5E7EB">Data-Driven SPA</text>
+  <line x1="430" y1="84" x2="760" y2="84" stroke="#C58B62" stroke-width="1.25"/>
+    <rect x="430" y="102" width="330" height="36" rx="7" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="595" y="125" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#E5E7EB">9 JS Data Modules (src/data/)</text>
+  <rect x="430" y="150" width="330" height="36" rx="7" fill="#C58B62" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="595" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#151515">Render Static Site (_redirects)</text>
+  <rect x="430" y="198" width="330" height="36" rx="7" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="595" y="221" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#E5E7EB">Contributor: santhosh kumar</text>
+  <!-- Column 3 -->
+  <rect x="812" y="20" width="374" height="244" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <rect x="804" y="12" width="374" height="244" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.5"/>
+  <rect x="804" y="30" width="5" height="208" fill="#C58B62"/>
+  <text x="826" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#C58B62">03 // VERIFIED CHECKS</text>
+  <text x="826" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#E5E7EB">Clean Lint &amp; Build</text>
+  <line x1="826" y1="84" x2="1156" y2="84" stroke="#C58B62" stroke-width="1.25"/>
+    <rect x="826" y="102" width="330" height="36" rx="7" fill="#C58B62" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="991" y="125" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#151515">oxlint: 0 warnings, 0 errors</text>
+  <rect x="826" y="150" width="330" height="36" rx="7" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="991" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#E5E7EB">vite build: 1899 modules (1.17s)</text>
+  <rect x="826" y="198" width="330" height="36" rx="7" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <text x="991" y="221" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#E5E7EB">Asset refs in public/ verified</text>
+</svg>
